@@ -1,0 +1,105 @@
+:root {
+      --cream: #F7F3EE;
+      --orange: #E5501E;
+      --black: #181614;
+      --ink: #2B2622;
+      --muted: #7A7168;
+      --line: #DDD7CF;
+      --white: #FFFFFF;
+      --serif: 'Cormorant Garamond', serif;
+      --sans: 'DM Sans', sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--sans);
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(247, 243, 238, .96);
+      border-bottom: 1px solid var(--line);
+      padding: 0 24px;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--black);
+      text-decoration: none;
+    }
+
+    .logo-mark {
+      width: 30px;
+      height: 30px;
+      background: var(--orange);
+      border-radius: 50%;
+      position: relative;
+    }
+
+    .logo-mark::after {
+      content: '';
+      position: absolute;
+      inset: 5px;
+      border: 2px solid var(--white);
+      border-radius: 50%;
+    }
+
+    .nav {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 80px auto;
+      padding: 0 24px;
+      text-align: center;
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: 48px;
+      color: var(--black);
+      margin-bottom: 24px;
+    }
+
+    p {
+      font-size: 16px;
+      color: var(--ink);
+      margin-bottom: 24px;
+      text-align: justify;
+    }

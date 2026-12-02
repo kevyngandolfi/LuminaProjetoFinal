@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel Admin - Lumina</title>
+  <link rel="icon" type="image/png" href="resources/icons/lumina_icon_L_star_page-0001.jpg" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/2.44.0/tabler-icons.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/painel-admin.css" />
+</head>
+
+<body>
+  <div class="adm">
+    <div class="topbar">
+      <div class="logo">
+        <a href="index.html" class="logo">
+          <img src="resources/icons/lumina_icon_L_star_page-0001.jpg" alt="" class="logo-mark">
+        </a>
+        <span class="logo-name">Lumina</span>
+        <span class="adm-badge">Admin</span>
+      </div>
+      <div class="tb-right">
+        <button class="tb-btn" onclick="goTab('reports', document.getElementById('navReportsBtn'))"
+          title="Ver denúncias pendentes"><i class="ti ti-bell" aria-hidden="true" style="font-size:15px;"></i></button>
+        <span class="tb-btn" style="cursor:default;"><i class="ti ti-shield-check" aria-hidden="true"
+            style="font-size:15px;color:#c8522a;"></i>
+          <span id="adminUserName">Admin Geral</span></span>
+        <button class="tb-btn" onclick="LuminaAPI.logout()" title="Sair da conta"><i class="ti ti-logout"
+            aria-hidden="true" style="font-size:15px;"></i> Sair</button>
+      </div>
+    </div>
+
+    <div class="layout">
+      <nav class="sidenav">
+        <p class="nav-section">Painel</p>
+        <button class="nav-item active" onclick="goTab('metrics',this)"><i class="ti ti-chart-bar"
+            aria-hidden="true"></i>
+          Métricas</button>
+        <p class="nav-section">Usuários</p>
+        <button class="nav-item" onclick="goTab('users',this)"><i class="ti ti-users" aria-hidden="true"></i>
+          Usuários</button>
+        <p class="nav-section">Conteúdo</p>
+        <button class="nav-item" onclick="goTab('tags',this)"><i class="ti ti-tags" aria-hidden="true"></i> Tags de
+          atuação</button>
+        <button class="nav-item" id="navReportsBtn" onclick="goTab('reports',this)"><i class="ti ti-flag"
+            aria-hidden="true"></i> Denúncias
+          <span class="nav-badge" id="reportBadge">0</span></button>
+      </nav>
+
+      <div class="main">
+
+        <!-- MÉTRICAS -->
+        <div id="tab-metrics" class="tab-content active">
+          <div class="metrics-grid">
+            <div class="met-card">
+              <p class="met-label"><i class="ti ti-users" aria-hidden="true"></i> Usuários</p>
+              <p class="met-value" id="metTotalUsuarios">-</p>
+              <p class="met-sub" id="metSubUsuarios">cadastrados na plataforma</p>
+            </div>
+            <div class="met-card">
+              <p class="met-label"><i class="ti ti-file-text" aria-hidden="true"></i> Artigos</p>
+              <p class="met-value" id="metTotalArtigos">-</p>
+              <p class="met-sub" id="metSubArtigos">publicados na Lumina</p>
+            </div>
+            <div class="met-card">
+              <p class="met-label"><i class="ti ti-coins" aria-hidden="true"></i> Total arrecadado</p>
+              <p class="met-value" id="metTotalArrecadado">R$ 0</p>
+              <p class="met-sub" id="metSubArrecadado">apoio direto às pesquisas</p>
+            </div>
+            <div class="met-card">
+              <p class="met-label"><i class="ti ti-flag" aria-hidden="true"></i> Denúncias abertas</p>
+              <p class="met-value" id="metDenuncias">0</p>
+              <p class="met-sub" id="metSubDenuncias">aguardando moderação</p>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.25rem;">
+            <div class="met-card">
+              <p class="met-label"><i class="ti ti-microscope" aria-hidden="true"></i> Pesquisadoras ativas</p>
+              <p class="met-value" id="metPesquisadoras">-</p>
+              <p class="met-sub" id="metSubPesquisadoras">contas de pesquisa ativas</p>
+            </div>
+            <div class="met-card">
+              <p class="met-label"><i class="ti ti-eye" aria-hidden="true"></i> Visualizações totais</p>
+              <p class="met-value" id="metVisualizacoes">-</p>
+              <p class="met-sub" id="metSubVisualizacoes">acessos acumulados</p>
+            </div>
+            <div class="met-card">
+              <p class="met-label"><i class="ti ti-message-circle" aria-hidden="true"></i> Comentários</p>
+              <p class="met-value" id="metComentarios">-</p>
+              <p class="met-sub" id="metSubComentarios">total na plataforma</p>
+            </div>
+            <div class="met-card">
+              <p class="met-label"><i class="ti ti-ban" aria-hidden="true"></i> Contas suspensas</p>
+              <p class="met-value" id="metSuspensos">0</p>
+              <p class="met-sub" id="metSubSuspensos">contas atualmente suspensas</p>
+            </div>
+          </div>
+
+          <div class="table-wrap" style="margin-bottom:1.25rem;">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:40%">Área de pesquisa</th>
+                  <th style="width:20%">Artigos</th>
+                  <th style="width:20%">Visualizações</th>
+                  <th style="width:20%">Financiamento</th>
+                </tr>
+              </thead>
+              <tbody id="metricsAreaBody">
+                <tr>
+                  <td colspan="4" style="text-align:center;color:#888780;padding:1.5rem;">Carregando métricas...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- USUÁRIOS -->
+        <div id="tab-users" class="tab-content">
+          <div class="section-head">
+            <p class="section-title"><i class="ti ti-users" aria-hidden="true"></i> Usuários cadastrados</p>
+          </div>
+          <div class="search-bar">
+            <div class="search-inp"><i class="ti ti-search" aria-hidden="true"></i><input type="text" id="userSearch"
+                placeholder="Buscar por nome ou e-mail..." oninput="filterUsers()"></div>
+            <select class="filter-sel" id="roleFilter" onchange="filterUsers()">
+              <option value="">Todos os perfis</option>
+              <option value="Pesquisadora">Pesquisadora</option>
+              <option value="Leitora">Leitora</option>
+              <option value="Administrador">Administrador</option>
+            </select>
+            <select class="filter-sel" id="statusFilter" onchange="filterUsers()">
+              <option value="">Todos os status</option>
+              <option value="Ativo">Ativo</option>
+              <option value="Suspenso">Suspenso</option>
+              <option value="Inativo">Inativo</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:28%">Usuária</th>
+                  <th style="width:13%">Perfil</th>
+                  <th style="width:11%">Status</th>
+                  <th style="width:12%">Cadastro</th>
+                  <th style="width:10%">Artigos</th>
+                  <th style="width:26%">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="usersTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAGS -->
+        <div id="tab-tags" class="tab-content">
+          <div class="section-head">
+            <p class="section-title"><i class="ti ti-tags" aria-hidden="true"></i> Tags de área de atuação</p>
+          </div>
+          <div class="tags-grid" id="tagsGrid"></div>
+          <div class="add-tag-row">
+            <input type="text" id="newTagInput" placeholder="Nova tag (ex: Oceanografia)..." maxlength="50"
+              onkeydown="if(event.key==='Enter')addTag()">
+            <button class="btn-primary" onclick="addTag()"><i class="ti ti-plus" aria-hidden="true"></i>
+              Adicionar</button>
+          </div>
+        </div>
+
+        <!-- DENÚNCIAS -->
+        <div id="tab-reports" class="tab-content">
+          <div class="section-head">
+            <p class="section-title"><i class="ti ti-flag" aria-hidden="true"></i> Comentários denunciados</p>
+          </div>
+          <div id="reportsList"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL VISUALIZAR USUÁRIO -->
+  <div class="modal-bg" id="modalView">
+    <div class="modal">
+      <div class="mh">
+        <div class="mt">
+          <div class="micon mi-info"><i class="ti ti-user" aria-hidden="true"></i></div><button class="m-close"
+            onclick="closeModal('modalView')"><i class="ti ti-x"></i></button>
+        </div>
+        <p class="m-title" id="mvTitle">Dados da usuária</p>
+        <p class="m-sub" id="mvSub">Informações do cadastro</p>
+      </div>
+      <div class="mb" id="mvBody"></div>
+      <div class="mf"><button class="btn-mc" onclick="closeModal('modalView')">Fechar</button></div>
+    </div>
+  </div>
+
+  <!-- MODAL DESATIVAR -->
+  <div class="modal-bg" id="modalDeact">
+    <div class="modal">
+      <div class="mh">
+        <div class="mt">
+          <div class="micon mi-warn"><span class="material-symbols-outlined">
+              account_circle_off
+            </span></div><button class="m-close" onclick="closeModal('modalDeact')"><i class="ti ti-x"></i></button>
+        </div>
+        <p class="m-title">Desativar conta</p>
+        <p class="m-sub">A usuária perderá acesso à plataforma mas seus dados serão mantidos.</p>
+      </div>
+      <div class="mb">
+        <div class="highlight-box" id="deactName"></div>
+        <p style="font-size:12px;color:#5f5e5a;line-height:1.6;">A conta ficará com status <strong>Inativo</strong>. A
+          usuária não poderá fazer login até que o acesso seja reativado manualmente.</p>
+      </div>
+      <div class="mf"><button class="btn-mc" onclick="closeModal('modalDeact')">Cancelar</button><button class="btn-mw"
+          onclick="confirmDeact()"><span class="material-symbols-outlined">
+            account_circle_off
+          </span> Desativar conta</button></div>
+    </div>
+  </div>
+
+  <!-- MODAL SUSPENDER -->
+  <div class="modal-bg" id="modalSuspend">
+    <div class="modal">
+      <div class="mh">
+        <div class="mt">
+          <div class="micon mi-danger"><span class="material-symbols-outlined">
+              person_remove
+            </span></div><button class="m-close" onclick="closeModal('modalSuspend')"><i class="ti ti-x"></i></button>
+        </div>
+        <p class="m-title">Suspender conta</p>
+        <p class="m-sub">Contas suspensas ficam bloqueadas por violação das políticas da plataforma.</p>
+      </div>
+      <div class="mb">
+        <div class="highlight-box highlight-danger" id="suspendName"></div>
+        <div style="margin-bottom:.9rem;">
+          <label style="font-size:12px;font-weight:500;color:#1a1a18;display:block;margin-bottom:5px;">Motivo da
+            suspensão
+            <span style="color:#c8522a;">*</span></label>
+          <select id="suspendReason"
+            style="width:100%;border:0.5px solid #d3d1c7;border-radius:8px;padding:8px 10px;font-size:12px;color:#1a1a18;background:#fff;font-family:var(--font-sans);outline:none;">
+            <option value="">Selecione o motivo</option>
+            <option>Denúncias recorrentes confirmadas</option>
+            <option>Plágio comprovado</option>
+            <option>Conduta imprópria</option>
+            <option>Spam sistemático</option>
+            <option>Violação dos termos de uso</option>
+          </select>
+        </div>
+        <div style="margin-bottom:.4rem;">
+          <label for="suspendUntil"
+            style="font-size:12px;font-weight:500;color:#1a1a18;display:block;margin-bottom:5px;">Prazo da
+            suspensão (até) <span style="color:#c8522a;">*</span></label>
+          <input type="date" id="suspendUntil"
+            style="width:100%;border:0.5px solid #d3d1c7;border-radius:8px;padding:8px 10px;font-size:12px;color:#1a1a18;background:#fff;font-family:var(--font-sans);outline:none;">
+        </div>
+      </div>
+      <div class="mf"><button class="btn-mc" onclick="closeModal('modalSuspend')">Cancelar</button><button
+          class="btn-md" onclick="confirmSuspend()"><span class="material-symbols-outlined">
+            person_remove
+          </span> Suspender
+          conta</button></div>
+    </div>
+  </div>
+
+  <!-- MODAL REMOVER COMENTÁRIO -->
+  <div class="modal-bg" id="modalRem">
+    <div class="modal">
+      <div class="mh">
+        <div class="mt">
+          <div class="micon mi-danger"><i class="ti ti-trash" aria-hidden="true"></i></div><button class="m-close"
+            onclick="closeModal('modalRem')"><i class="ti ti-x"></i></button>
+        </div>
+        <p class="m-title">Remover comentário</p>
+        <p class="m-sub">O comentário será excluído permanentemente da plataforma.</p>
+      </div>
+      <div class="mb">
+        <div class="highlight-box highlight-danger" id="remCommentPreview" style="font-style:italic;"></div>
+        <p style="font-size:12px;color:#5f5e5a;line-height:1.6;">Esta ação não pode ser desfeita. A denúncia será
+          marcada
+          como <strong>Confirmada</strong> e o comentário removido.</p>
+      </div>
+      <div class="mf"><button class="btn-mc" onclick="closeModal('modalRem')">Cancelar</button><button class="btn-md"
+          onclick="confirmRemove()"><i class="ti ti-trash" aria-hidden="true"></i> Remover comentário</button></div>
+    </div>
+  </div>
+
+  <!-- MODAL IGNORAR DENÚNCIA -->
+  <div class="modal-bg" id="modalIgnore">
+    <div class="modal">
+      <div class="mh">
+        <div class="mt">
+          <div class="micon mi-warn"><i class="ti ti-checks" aria-hidden="true"></i></div><button class="m-close"
+            onclick="closeModal('modalIgnore')"><i class="ti ti-x"></i></button>
+        </div>
+        <p class="m-title">Marcar como falsa</p>
+        <p class="m-sub">A denúncia será arquivada como falsa e nenhuma ação será tomada.</p>
+      </div>
+      <div class="mb">
+        <p style="font-size:12px;color:#5f5e5a;line-height:1.6;">O comentário permanecerá visível. O usuário que fez a
+          denúncia será registrado para monitoramento de denúncias recorrentes falsas.</p>
+      </div>
+      <div class="mf"><button class="btn-mc" onclick="closeModal('modalIgnore')">Cancelar</button><button class="btn-mp"
+          onclick="confirmIgnore()"><i class="ti ti-checks" aria-hidden="true"></i> Confirmar</button></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"><i class="ti ti-check" style="color:#5DCAA5;"></i><span id="toastMsg"></span></div>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/painel-admin.js"></script>
+</body>
+
+</html>

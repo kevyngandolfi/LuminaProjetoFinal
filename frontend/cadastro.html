@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumina — Criar Conta</title>
+  <link rel="icon" type="image/png" href="resources/icons/lumina_icon_L_star_page-0001.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/cadastro.css" />
+</head>
+
+<body>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container">
+      <div class="header-inner">
+        <a href="index.html" class="logo">
+          <img src="resources/icons/lumina_icon_L_star_page-0001.jpg" alt="" class="logo-mark">
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <section class="register-section">
+    <div class="register-orb"></div>
+
+    <div class="form-container">
+      <div class="form-header">
+        <h1 class="form-title">Criar minha conta</h1>
+        <p class="form-subtitle">Já possui cadastro na plataforma? <a href="login.html">Faça login</a></p>
+      </div>
+
+      <div class="profile-selector">
+        <button type="button" class="profile-btn active" onclick="setProfile('pesquisador')">Pesquisadora</button>
+        <button type="button" class="profile-btn" onclick="setProfile('leitor')">Leitor(a)</button>
+      </div>
+
+      <form id="registerForm" novalidate>
+        <input type="hidden" id="user_type" name="user_type" value="pesquisador" />
+
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label class="form-label" id="labelName" for="name">Nome Completo</label>
+            <input class="form-input" type="text" id="name" name="name" placeholder="Ex: Dra. Ana Costa" maxlength="250" autocomplete="name" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" id="labelEmail" for="email">E-mail Acadêmico ou Profissional</label>
+            <input class="form-input" type="email" id="email" name="email" placeholder="nome@instituicao.edu.br"
+              maxlength="100" autocomplete="email" required />
+          </div>
+
+          <div id="researcherFields" class="researcher-fields">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="field">Área de Atuação</label>
+                <select class="form-select" id="field" name="field" required>
+                  <option value="" disabled selected hidden>Selecione...</option>
+                  <option value="ciencias-biologicas">Ciências Biológicas</option>
+                  <option value="ciencias-saude">Ciências da Saúde</option>
+                  <option value="exatas-da-terra">Ciências Exatas e da Terra</option>
+                  <option value="engenharias">Engenharias</option>
+                  <option value="humanas">Ciências Humanas</option>
+                  <option value="sociais-aplicadas">Sociais Aplicadas</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="institution">Instituição / Filiação</label>
+                <input class="form-input" type="text" id="institution" name="institution" placeholder="Ex: USP, UNICAMP"
+                  maxlength="150" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="lattes">Link do Currículo Lattes</label>
+              <input class="form-input" type="url" id="lattes" name="lattes" placeholder="http://lattes.cnpq.br/..."
+                maxlength="255" required />
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="password">Senha</label>
+              <input class="form-input" type="password" id="password" name="password" placeholder="Mínimo 8 caracteres"
+                maxlength="100" autocomplete="new-password" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="confirm-password">Confirmar Senha</label>
+              <input class="form-input" type="password" id="confirm-password" name="confirm-password"
+                placeholder="Digite novamente" maxlength="100" autocomplete="new-password" required />
+            </div>
+          </div>
+
+          <div class="form-checkbox-group">
+            <input class="form-checkbox" type="checkbox" id="terms" name="terms" required />
+            <label class="checkbox-label" for="terms">
+              Li e estou de acordo com os <a href="#">Termos de Uso</a> e a <a href="#">Política de Privacidade</a> do
+              ecossistema Lumina.
+            </label>
+          </div>
+
+          <button type="submit" class="btn-submit">
+            Cadastrar
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+              stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <a href="index.html" class="footer-brand">
+          <img src="resources/icons/lumina_logo_tipografia5.png" alt="" class="footer-logo-mark">
+        </a>
+        <p class="footer-copy">&copy; 2026 Lumina. Desenvolvido com foco no impacto científico feminino.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/auth.js"></script>
+</body>
+
+</html>

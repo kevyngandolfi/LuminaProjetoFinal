@@ -1,0 +1,9 @@
+# Coisas que nao precisam ir pro build
+.git
+.idea
+.vscode
+backend/build/
+backend/dist/
+backend/target/
+backend/nbproject/private/
+*.log

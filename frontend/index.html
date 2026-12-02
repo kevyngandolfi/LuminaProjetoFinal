@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumina</title>
+  <link rel="icon" type="image/png" href="resources/icons/lumina_icon_L_star_page-0001.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/index.css" />
+</head>
+
+<body>
+
+  <div id="lgpd-banner"
+    style="position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--white); padding: 16px 24px; border-radius: 12px; display: flex; align-items: center; gap: 24px; z-index: 1000; font-size: 13px; max-width: 800px; width: 90%; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+    <p style="margin: 0;">Em conformidade com a Lei Geral de Proteção de Dados (LGPD), utilizamos cookies para melhorar
+      sua experiência. Ao continuar, você concorda com nossos <a href="#"
+        style="color: var(--orange); text-decoration: underline;">Termos de Uso</a>.</p>
+    <button onclick="document.getElementById('lgpd-banner').style.display='none'"
+      style="background: var(--orange); color: var(--white); border: none; padding: 8px 16px; border-radius: 6px; font-weight: 500; cursor: pointer; white-space: nowrap;">Aceitar</button>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container">
+      <div class="header-inner">
+        <a href="index.html" class="logo">
+          <div class="logo-mark">
+            <img src="resources/icons/lumina_logo_tipografia5.png" alt="logo">
+          </div>
+        </a>
+        <nav class="nav">
+          <ul class="nav-links">
+            <li><a href="pesquisa.html">Pesquisas</a></li>
+            <li><a href="quem-somos.html">Quem somos</a></li>
+            <li><a href="contato.html">Contato</a></li>
+          </ul>
+          <div id="nav-auth-container" style="display: flex; gap: 12px; align-items: center;">
+            <button class="btn-nav btn-nav-ghost" onclick="window.location.href='login.html'">Entrar</button>
+            <button class="btn-nav btn-nav-fill" onclick="window.location.href='cadastro.html'">Cadastrar</button>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+
+  <section class="hero">
+    <div class="hero-bg"></div>
+
+    <div class="hero-orb">
+      <div class="hero-orb-shape">
+        <div class="hero-orb-inner"></div>
+      </div>
+    </div>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow">Plataforma de pesquisa científica feminina</p>
+      <h1 class="hero-title">
+        Pesquisas que iluminam<br><em>o futuro da ciência</em>
+      </h1>
+      <p class="hero-sub">Descubra, apoie e compartilhe trabalhos acadêmicos de pesquisadoras de todo o Brasil.</p>
+
+      <div class="search-wrap">
+        <input class="search-input" type="text" placeholder="Buscar pesquisas, artigos ou pesquisadoras…"
+          aria-label="Buscar pesquisas" />
+        <button class="search-btn" onclick="window.location.href='pesquisa.html'">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          Buscar
+        </button>
+      </div>
+
+      <p class="hero-hint">
+        Busca avançada disponível — filtrar por
+        <a href="pesquisa.html">área de interesse</a>, <a href="pesquisa.html">status</a> ou <a
+          href="pesquisa.html">financiamento</a>
+      </p>
+    </div>
+
+    <div class="hero-scroll-hint">
+      <span>Explorar</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+
+  <section class="featured-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Pesquisas em destaque</h2>
+        <a href="pesquisa.html" class="section-link">
+          Ver todas
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12" />
+            <polyline points="12 5 19 12 12 19" />
+          </svg>
+        </a>
+      </div>
+
+      <div class="carousel-track" id="carouselTrack">
+
+        <article class="research-card" onclick="window.location.href='artigo.html'">
+          <div class="card-thumb">
+            <div class="card-thumb-img" style="background: linear-gradient(135deg,#3B2F2A,#5A3E35);"></div>
+            <div class="card-area"><span class="tag">RNA-Seq</span></div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Análise transcriptômica diferencial em células tumorais de mama</h3>
+            <p class="card-abstract">Investigação dos perfis de expressão gênica em resposta a terapias-alvo em
+              linhagens celulares MCF-7.</p>
+            <div class="card-author">
+              <div class="author-avatar" style="background: linear-gradient(135deg,#C47B5A,#8B4A2F);"></div>
+              <div class="author-info">
+                <div class="author-name">Dra. Ana Costa</div>
+                <div class="author-field">Bioinformática · USP</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="research-card" onclick="window.location.href='artigo.html'">
+          <div class="card-thumb">
+            <div class="card-thumb-img" style="background: linear-gradient(135deg,#1E2A35,#2C4050);"></div>
+            <div class="card-area"><span class="tag">Metagenômica</span></div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Diversidade do microbioma intestinal em populações amazônicas</h3>
+            <p class="card-abstract">Caracterização metagenômica comparativa entre comunidades indígenas e urbanas na
+              região Norte.</p>
+            <div class="card-author">
+              <div class="author-avatar" style="background: linear-gradient(135deg,#6B8E6B,#3A5A3A);"></div>
+              <div class="author-info">
+                <div class="author-name">Dra. Mariana Souza</div>
+                <div class="author-field">Microbiologia · UFAM</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="research-card" onclick="window.location.href='artigo.html'">
+          <div class="card-thumb">
+            <div class="card-thumb-img" style="background: linear-gradient(135deg,#2A2835,#3A3650);"></div>
+            <div class="card-area"><span class="tag">Proteômica</span></div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Identificação de biomarcadores proteicos na doença de Alzheimer precoce</h3>
+            <p class="card-abstract">Análise quantitativa por espectrometria de massas em amostras de líquor
+              cefalorraquidiano.</p>
+            <div class="card-author">
+              <div class="author-avatar" style="background: linear-gradient(135deg,#8B7BA0,#5A4A70);"></div>
+              <div class="author-info">
+                <div class="author-name">Dra. Fernanda Lima</div>
+                <div class="author-field">Neurociência · UNICAMP</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="research-card" onclick="window.location.href='artigo.html'">
+          <div class="card-thumb">
+            <div class="card-thumb-img" style="background: linear-gradient(135deg,#352A1E,#50401C);"></div>
+            <div class="card-area"><span class="tag">Ecologia</span></div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Impacto das mudanças climáticas na fenologia de espécies endêmicas do Cerrado</h3>
+            <p class="card-abstract">Modelagem preditiva baseada em dados de longo prazo coletados em áreas de
+              conservação no Planalto Central.</p>
+            <div class="card-author">
+              <div class="author-avatar" style="background: linear-gradient(135deg,#7A9E6A,#4A6E3A);"></div>
+              <div class="author-info">
+                <div class="author-name">Dra. Beatriz Alves</div>
+                <div class="author-field">Ecologia · UnB</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="research-card" onclick="window.location.href='artigo.html'">
+          <div class="card-thumb">
+            <div class="card-thumb-img" style="background: linear-gradient(135deg,#2A2A35,#1A3530);"></div>
+            <div class="card-area"><span class="tag">Química</span></div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Síntese de nanopartículas de prata com atividade antimicrobiana</h3>
+            <p class="card-abstract">Avaliação de novas rotas de biossíntese utilizando extratos vegetais da flora
+              brasileira como agentes redutores.</p>
+            <div class="card-author">
+              <div class="author-avatar" style="background: linear-gradient(135deg,#A08060,#705030);"></div>
+              <div class="author-info">
+                <div class="author-name">Dra. Carla Moreira</div>
+                <div class="author-field">Química · UFMG</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="research-card" onclick="window.location.href='artigo.html'">
+          <div class="card-thumb">
+            <div class="card-thumb-img" style="background: linear-gradient(135deg,#35201A,#502018);"></div>
+            <div class="card-area"><span class="tag">Física Médica</span></div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Dosimetria de radiação em tratamentos de radioterapia conformacional</h3>
+            <p class="card-abstract">Desenvolvimento de metodologia para calibração de sistemas de planejamento em
+              centros oncológicos de menor porte.</p>
+            <div class="card-author">
+              <div class="author-avatar" style="background: linear-gradient(135deg,#C4A060,#8A6030);"></div>
+              <div class="author-info">
+                <div class="author-name">Dra. Sofia Nunes</div>
+                <div class="author-field">Física Médica · UFRJ</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <section class="value-section">
+    <div class="container">
+      <div class="value-intro">
+        <p class="value-eyebrow">Por que Lumina</p>
+        <h2 class="value-title">Um espaço construído para a ciência feita por mulheres</h2>
+        <p class="value-desc">Mais do que uma plataforma de publicação — um ecossistema que conecta pesquisadoras,
+          viabiliza financiamento e amplifica o impacto do conhecimento científico feminino.</p>
+      </div>
+
+      <div class="value-grid">
+        <div class="value-item">
+          <div class="value-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+            </svg>
+          </div>
+          <h3 class="value-item-title">Publicação aberta</h3>
+          <p class="value-item-desc">Submeta artigos em PDF com extração automática de metadados, versionamento e
+            licenças Creative Commons para controle sobre seu trabalho.</p>
+        </div>
+
+        <div class="value-item">
+          <div class="value-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 8v4l3 3" />
+            </svg>
+          </div>
+          <h3 class="value-item-title">Apoio financeiro direto</h3>
+          <p class="value-item-desc">Receba doações pontuais ou crie metas de crowdfunding para seu projeto.
+            Transparência total com relatório público de arrecadação.</p>
+        </div>
+
+        <div class="value-item">
+          <div class="value-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+          </div>
+          <h3 class="value-item-title">Comunidade acadêmica</h3>
+          <p class="value-item-desc">Perfil público com histórico de publicações, debates técnicos por artigo e conexão
+            direta entre pesquisadoras e apoiadores engajados.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-number">1.2<span>k</span></div>
+          <div class="stat-label">Pesquisadoras cadastradas</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">4.8<span>k</span></div>
+          <div class="stat-label">Artigos publicados</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">R$<span>320k</span></div>
+          <div class="stat-label">Arrecadados em doações</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">18<span>+</span></div>
+          <div class="stat-label">Áreas do conhecimento</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="how-section">
+    <div class="container">
+      <div class="how-grid">
+        <div class="how-visual">
+          <div class="how-visual-bg">
+            <div class="how-visual-plate"></div>
+          </div>
+          <div class="how-visual-label">
+            <div class="how-visual-label-title">Meta de financiamento — Projeto RNA-Seq</div>
+            <div class="how-visual-label-sub">R$ 3.100 arrecadados de R$ 5.000</div>
+            <div class="progress-bar">
+              <div class="progress-bar-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="how-content">
+          <p class="value-eyebrow">Como funciona</p>
+          <h2 class="value-title">Da pesquisa ao impacto, em três passos</h2>
+          <div class="how-steps">
+            <div class="how-step">
+              <span class="step-number">01</span>
+              <div class="step-text">
+                <h4>Crie seu perfil de pesquisadora</h4>
+                <p>Cadastre-se com seu Currículo Lattes ou ORCID para verificação de credenciais acadêmicas.</p>
+              </div>
+            </div>
+            <div class="how-step">
+              <span class="step-number">02</span>
+              <div class="step-text">
+                <h4>Publique seu trabalho</h4>
+                <p>Envie seu artigo em PDF. Metadados extraídos automaticamente, licença à sua escolha.</p>
+              </div>
+            </div>
+            <div class="how-step">
+              <span class="step-number">03</span>
+              <div class="step-text">
+                <h4>Receba apoio direto</h4>
+                <p>Apoiadores podem financiar sua pesquisa via Pix ou PayPal, com total transparência na destinação dos
+                  recursos.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-inner">
+        <div class="cta-card">
+          <p class="cta-card-label">Para pesquisadoras</p>
+          <h3 class="cta-card-title">Publique seu trabalho. Receba o apoio que merece.</h3>
+          <p class="cta-card-desc">Junte-se a mais de 1.200 pesquisadoras que já usam a Lumina para amplificar sua
+            produção científica e viabilizar seus projetos.</p>
+          <button class="btn-primary" onclick="window.location.href='cadastro.html'">
+            Criar conta gratuita
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </button>
+        </div>
+        <div class="cta-card">
+          <p class="cta-card-label">Para apoiadores</p>
+          <h3 class="cta-card-title">Invista diretamente no conhecimento.</h3>
+          <p class="cta-card-desc">Encontre pesquisas alinhadas com seus valores e contribua diretamente para a ciência
+            brasileira feita por mulheres.</p>
+          <button class="btn-secondary" onclick="window.location.href='pesquisa.html'">
+            Explorar pesquisas
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <div class="footer-logo-mark">
+              <a href="index.html">
+                <img src="resources/icons/lumina_icon_L_star_page-0001.jpg" alt="" class="footer-logo-mark">
+              </a>
+            </div>
+            <span class="footer-logo-name">Lumina</span>
+          </div>
+          <p class="footer-tagline">Pesquisa científica feminina — publicação aberta, financiamento direto e comunidade
+            acadêmica.</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <div class="footer-col-title">Plataforma</div>
+            <ul>
+              <li><a href="pesquisa.html">Pesquisas</a></li>
+              <li><a href="#">Pesquisadoras</a></li>
+              <li><a href="#">Áreas de conhecimento</a></li>
+              <li><a href="#">Em destaque</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <div class="footer-col-title">Conta</div>
+            <ul>
+              <li><a href="cadastro.html">Cadastrar</a></li>
+              <li><a href="login.html">Entrar</a></li>
+              <li><a href="recuperar-senha.html">Recuperar senha</a></li>
+              <li><a href="perfil.html">Perfil</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <div class="footer-col-title">Sobre</div>
+            <ul>
+              <li><a href="quem-somos.html">Quem somos</a></li>
+              <li><a href="#">Missão</a></li>
+              <li><a href="contato.html">Contato</a></li>
+              <li><a href="#">Imprensa</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <div class="footer-col-title">Legal</div>
+            <ul>
+              <li><a href="#">Termos de uso</a></li>
+              <li><a href="#">Privacidade (LGPD)</a></li>
+              <li><a href="#">Cookies</a></li>
+              <li><a href="#">Transparência</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-copy">© 2026 Lumina — Umbrello Corps. Todos os direitos reservados.</span>
+        <div class="footer-legal">
+          <a href="#">Política de Privacidade</a>
+          <a href="#">Termos de Serviço</a>
+          <a href="#">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/index.js"></script>
+</body>
+
+</html>

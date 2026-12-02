@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumina — Visualização do Artigo</title>
+  <link rel="icon" type="image/png" href="resources/icons/lumina_icon_L_star_page-0001.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/artigo.css" />
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="index.html" class="logo">
+          <img src="resources/icons/lumina_icon_L_star_page-0001.jpg" alt="" class="logo-mark">
+        </a>
+        <nav class="nav">
+          <ul class="nav-links">
+            <li><a href="pesquisa.html">Pesquisas</a></li>
+            <li><a href="quem-somos.html">Quem somos</a></li>
+            <li><a href="contato.html">Contato</a></li>
+          </ul>
+          <div id="nav-auth-container" style="display: flex; gap: 12px; align-items: center;">
+            <button class="btn-nav-ghost" onclick="window.location.href='login.html'">Entrar</button>
+            <button class="btn-nav-fill" onclick="window.location.href='cadastro.html'">Cadastrar</button>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <main class="article-wrapper">
+      <div class="article-grid">
+
+        <section>
+          <div class="article-header">
+            <span class="badge-area">Carregando...</span>
+            <h1 class="article-title">Carregando artigo...</h1>
+
+            <div class="article-toprow">
+              <div class="author-meta">
+                <div class="author-avatar">LU</div>
+                <div class="author-info">
+                  <a href="perfil.html">Pesquisadora</a>
+                  <span>Instituição de Pesquisa</span>
+                </div>
+              </div>
+              <span class="article-date"></span>
+            </div>
+
+            <!-- Top action & stats row (always visible) -->
+            <div class="article-actions-bar">
+              <div class="article-actions-left">
+                <button class="btn-nav-fill" id="donateBtnTop" style="display:none;" onclick="openDonationModal()">
+                  Apoiar pesquisa
+                </button>
+                <button class="btn-nav-ghost" id="favBtn" onclick="toggleFavorite()" style="display:inline-flex;align-items:center;gap:7px;">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <span>Favoritar</span>
+                </button>
+                <button class="btn-nav-ghost" onclick="toggleModal('shareModal', true)" style="display:inline-flex;align-items:center;gap:7px;">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                  Compartilhar
+                </button>
+              </div>
+              <p class="article-stats-meta"><strong>0</strong> visualizações · <strong>0</strong> comentários</p>
+            </div>
+          </div>
+
+          <!-- PDF VIEWER -->
+          <div class="pdf-viewer">
+            <div class="pdf-toolbar">
+              <div class="pdf-toolbar-left">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <span id="pdfFileName">Documento PDF do Artigo</span>
+              </div>
+              <div class="pdf-toolbar-right">
+                <a class="pdf-toolbar-link" id="pdfOpenTabBtn" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  Abrir em nova aba
+                </a>
+                <a class="pdf-toolbar-link" id="pdfDownloadBtn" href="#" download style="display:none;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  Baixar PDF
+                </a>
+              </div>
+            </div>
+            <div class="pdf-page" id="pdfViewerBody">
+              <div class="pdf-error-box">
+                <p>Carregando documento do artigo...</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="article-body">
+            <h2 class="section-title">Resumo</h2>
+            <div class="article-text">
+              <p>Carregando resumo do artigo...</p>
+            </div>
+
+            <div class="goals-box" style="display: none;">
+              <div class="goals-top-bar">
+                <div>
+                  <h3 class="section-title" style="font-size: 22px; margin-bottom: 2px;">Metas de Desenvolvimento do Projeto</h3>
+                  <p class="goals-subtitle">Acompanhe o progresso e apoie financeiramente as etapas desta pesquisa.</p>
+                </div>
+                <button class="btn-primary goals-contribute-btn" onclick="openDonationModal()">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                  Contribuir
+                </button>
+              </div>
+
+              <div class="goals-stats-strip">
+                <div class="goals-stat-item">
+                  <span class="card-label">Arrecadado</span>
+                  <div class="collected-amount">R$ 0</div>
+                </div>
+                <div class="goals-stat-divider"></div>
+                <div class="goals-stat-item">
+                  <span class="card-label">Meta total</span>
+                  <div class="total-goal-amount" id="totalMetaAmount">R$ 0</div>
+                </div>
+                <div class="goals-stat-divider"></div>
+                <div class="goals-stat-item">
+                  <span class="card-label">Comunidade</span>
+                  <div class="backers-count">Contribuição de <strong>0</strong> apoiadores</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- COMMENTS -->
+            <div class="comments-section">
+              <h3 class="section-title">Comentários e Dúvidas</h3>
+
+              <form class="comment-form" id="commentForm" novalidate>
+                <input type="text" id="commentInput" placeholder="Deixe um comentário para a pesquisadora… (máx. 500 caracteres)">
+                <button type="submit">Enviar</button>
+              </form>
+
+              <div id="commentsList"></div>
+            </div>
+
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- DONATION MODAL (PAYMENT GATEWAY CHECKOUT LAYOUT) -->
+  <div class="modal" id="donationModal">
+    <div class="modal-content gateway-modal">
+      <button class="modal-close gateway-close" type="button" onclick="cancelDonationModal()" title="Fechar">✕</button>
+
+      <div class="gateway-layout">
+        <!-- Coluna Esquerda: Resumo do Checkout -->
+        <aside class="gateway-summary">
+          <div>
+            <div class="gateway-brand">
+              <span class="gateway-brand-dot"></span>
+              <span>Lumina Pay</span>
+            </div>
+
+            <p class="gateway-summary-label">DESTINO DO APOIO</p>
+            <h4 class="gateway-article-title" id="checkoutArtigoTitulo">Pesquisa Científica</h4>
+            <p class="gateway-author-info" id="checkoutAutoraInfo">Pesquisadora — Instituição</p>
+
+            <div class="gateway-meta-chip" id="checkoutMetaBox">
+              <span>Meta vinculada</span>
+              <strong id="checkoutMetaNome">Meta de desenvolvimento</strong>
+            </div>
+
+            <div class="gateway-total-box">
+              <span>Total da contribuição</span>
+              <div class="gateway-total-amount" id="checkoutTotalDisplay">R$ 0,00</div>
+              <small>Sem taxas · 100% destinado à pesquisa</small>
+            </div>
+          </div>
+
+          <div class="gateway-security-footer">
+            <div class="gateway-sec-row">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span>Padrão BRCode EMV® · CRC16-CCITT (Banco Central)</span>
+            </div>
+            <p class="gateway-sim-note">
+              Ambiente acadêmico simulado: nenhuma transação financeira real será efetuada.
+            </p>
+          </div>
+        </aside>
+
+        <!-- Coluna Direita: Etapas do Pagamento -->
+        <div class="gateway-main">
+          <div class="gateway-stepper">
+            <div class="gateway-step active" id="gatewayStepIndicator1">
+              <span class="step-num">1</span>
+              <span>Identificação e Valor</span>
+            </div>
+            <div class="gateway-step-line"></div>
+            <div class="gateway-step" id="gatewayStepIndicator2">
+              <span class="step-num">2</span>
+              <span>QR Code Pix</span>
+            </div>
+          </div>
+
+          <!-- ETAPA 1: Dados -->
+          <div id="donationStep1">
+            <div class="gateway-method-banner">
+              <span>Forma de pagamento: <strong>Pix</strong></span>
+            </div>
+
+            <form id="donationForm" class="gateway-form" novalidate>
+              <div class="gateway-field">
+                <label for="customAmount">Valor da contribuição <span class="req">*</span></label>
+                <div class="amount-grid">
+                  <button type="button" class="amount-btn" onclick="selectPresetAmount(20, this)">R$ 20</button>
+                  <button type="button" class="amount-btn" onclick="selectPresetAmount(50, this)">R$ 50</button>
+                  <button type="button" class="amount-btn" onclick="selectPresetAmount(100, this)">R$ 100</button>
+                  <button type="button" class="amount-btn" onclick="selectPresetAmount(250, this)">R$ 250</button>
+                </div>
+                <div class="gateway-currency-input">
+                  <span class="currency-prefix">R$</span>
+                  <input type="number" id="customAmount" class="modal-input" placeholder="Outro valor (mínimo 5,00)" step="0.01">
+                </div>
+              </div>
+
+              <div class="gateway-field">
+                <div class="gateway-label-row">
+                  <label for="donorCpf">CPF <span class="req">*</span></label>
+                  <button type="button" class="gateway-test-link" onclick="fillTestCpf()">Preencher CPF de teste</button>
+                </div>
+                <input type="text" id="donorCpf" class="modal-input" placeholder="000.000.000-00" maxlength="14" inputmode="numeric">
+              </div>
+
+              <div class="gateway-field">
+                <label for="donorMessage">Mensagem <span class="opt">(opcional)</span></label>
+                <textarea id="donorMessage" class="modal-input" rows="2" maxlength="255" placeholder="Escreva uma mensagem para a pesquisadora…"></textarea>
+              </div>
+
+              <div class="modal-actions-row gateway-actions">
+                <button type="button" class="btn-cancel-modal" onclick="cancelDonationModal()">Cancelar</button>
+                <button type="submit" class="btn-primary" id="generatePixBtn" style="margin-bottom: 0;">
+                  Gerar QR Code Pix
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- ETAPA 2: QR Code & Copia e Cola -->
+          <div id="donationStep2" class="pix-step-box" style="display: none;">
+            <div class="pix-waiting-bar">
+              <span class="pix-pulse-dot"></span>
+              <span>Aguardando pagamento via Pix</span>
+              <strong id="pixAmountSummary" style="margin-left: auto;">R$ 0,00</strong>
+            </div>
+
+            <div class="pix-gateway-qr-row">
+              <div class="pix-qr-wrap">
+                <img id="pixQrImage" alt="QR Code Pix Simulado" />
+                <div id="pixQrFallback" class="pix-qr-fallback" style="display: none;">
+                  <svg viewBox="0 0 100 100" width="136" height="136" aria-label="QR Code Simulado">
+                    <rect width="100" height="100" fill="#ffffff"/>
+                    <rect x="8" y="8" width="24" height="24" fill="none" stroke="#181614" stroke-width="5"/>
+                    <rect x="15" y="15" width="10" height="10" fill="#181614"/>
+                    <rect x="68" y="8" width="24" height="24" fill="none" stroke="#181614" stroke-width="5"/>
+                    <rect x="75" y="15" width="10" height="10" fill="#181614"/>
+                    <rect x="8" y="68" width="24" height="24" fill="none" stroke="#181614" stroke-width="5"/>
+                    <rect x="15" y="75" width="10" height="10" fill="#181614"/>
+                    <rect x="40" y="12" width="8" height="8" fill="#181614"/>
+                    <rect x="52" y="20" width="8" height="8" fill="#181614"/>
+                    <rect x="40" y="40" width="20" height="20" fill="#E5501E"/>
+                    <rect x="16" y="44" width="12" height="12" fill="#181614"/>
+                    <rect x="68" y="44" width="14" height="8" fill="#181614"/>
+                    <rect x="44" y="68" width="10" height="16" fill="#181614"/>
+                    <rect x="66" y="68" width="22" height="22" fill="#181614"/>
+                  </svg>
+                  <span>QR Code ilustrativo (offline)</span>
+                </div>
+              </div>
+
+              <div class="pix-gateway-instructions">
+                <h5>Como pagar com Pix</h5>
+                <ol>
+                  <li>Abra o app do seu banco e escolha <strong>Pix → Ler QR Code</strong> ou <strong>Pix Copia e Cola</strong>.</li>
+                  <li>Confira os dados do BRCode gerado e confirme.</li>
+                  <li>Como este é um ambiente acadêmico, clique em <strong>Confirmar pagamento</strong> abaixo para concluir.</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="gateway-field" style="margin-bottom: 12px;">
+              <label for="pixCopyInput">Código Pix Copia e Cola (EMV BRCode)</label>
+              <div class="copy-link-row" style="margin-top: 4px;">
+                <input type="text" id="pixCopyInput" readonly>
+                <button type="button" id="copyPixBtn">Copiar código</button>
+              </div>
+            </div>
+
+            <div class="pix-bacen-meta">
+              <div class="pix-bacen-item">
+                <span>ID da Transação (txid)</span>
+                <strong id="pixTxidText">—</strong>
+              </div>
+              <div class="pix-bacen-item">
+                <span>Checksum BACEN</span>
+                <strong id="pixCrcText">CRC16-CCITT #----</strong>
+              </div>
+              <div class="pix-bacen-item" style="grid-column: 1 / -1;">
+                <span>Diretório SPI / Banco Central</span>
+                <strong id="pixBacenStatus">Verificando...</strong>
+              </div>
+            </div>
+
+            <div class="modal-actions-row gateway-actions">
+              <button type="button" class="btn-cancel-modal" onclick="cancelDonationModal()">Cancelar</button>
+              <button type="button" class="btn-primary" id="confirmPixPaidBtn" style="margin-bottom: 0;">
+                Confirmar pagamento (Simulado)
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHARE MODAL -->
+  <div class="modal" id="shareModal">
+    <div class="modal-content">
+      <button class="modal-close" type="button" onclick="toggleModal('shareModal', false)">✕</button>
+      <h3 class="section-title" style="margin-bottom: 8px;">Compartilhar artigo</h3>
+      <p style="font-size: 14px; color: var(--muted); margin-bottom: 4px;">Leve esta pesquisa para mais pessoas.</p>
+
+      <div class="share-grid">
+        <button type="button" class="share-option" id="shareWhatsAppBtn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.6A12 12 0 0 0 12 24c6.6 0 12-5.4 12-12 0-3.2-1.3-6.2-3.5-8.5zM12 22c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A9.9 9.9 0 0 1 2 12C2 6.5 6.5 2 12 2s10 4.5 10 10-4.5 10-10 10z"/></svg>
+          WhatsApp
+        </button>
+        <button type="button" class="share-option" id="shareLinkedInBtn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2zM8 19H5v-9h3zM6.5 8.7A1.7 1.7 0 1 1 6.5 5.3a1.7 1.7 0 0 1 0 3.4zM19 19h-3v-4.7c0-1.1 0-2.6-1.6-2.6s-1.8 1.3-1.8 2.5V19h-3v-9h2.9v1.2a3.2 3.2 0 0 1 2.9-1.6c3.1 0 3.6 2 3.6 4.6z"/></svg>
+          LinkedIn
+        </button>
+        <button type="button" class="share-option" id="shareTwitterBtn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.6 8.7L23 22h-7l-5.5-7.2L4 22H1l8.1-9.3L1 2h7.2l5 6.6z"/></svg>
+          X / Twitter
+        </button>
+        <button type="button" class="share-option" id="shareEmailBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg>
+          E-mail
+        </button>
+      </div>
+
+      <div class="copy-link-row">
+        <input type="text" id="shareCopyInput" value="" readonly>
+        <button type="button" id="shareCopyBtn">Copiar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- REPORT MODAL -->
+  <div class="modal" id="reportModal">
+    <div class="modal-content">
+      <button class="modal-close" type="button" onclick="cancelReportModal()">✕</button>
+      <h3 class="section-title" style="margin-bottom: 8px;">Denunciar comentário</h3>
+      <p style="font-size: 14px; color: var(--muted); margin-bottom: 20px;">Selecione o motivo da denúncia. Nossa equipe de administração vai analisar o caso.</p>
+
+      <form id="reportForm" novalidate>
+        <div class="report-options">
+          <div class="report-option">
+            <input type="radio" name="motivo" id="motivoPlagio" value="Plágio" checked>
+            <label for="motivoPlagio">Plágio</label>
+          </div>
+          <div class="report-option">
+            <input type="radio" name="motivo" id="motivoConduta" value="Conduta imprópria">
+            <label for="motivoConduta">Conduta imprópria</label>
+          </div>
+          <div class="report-option">
+            <input type="radio" name="motivo" id="motivoSpam" value="Spam">
+            <label for="motivoSpam">Spam</label>
+          </div>
+        </div>
+        <textarea id="reportDescription" class="report-textarea" placeholder="Descreva o motivo da denúncia (opcional, máx. 300 caracteres)…"></textarea>
+        <div class="modal-actions-row">
+          <button type="button" class="btn-cancel-modal" onclick="cancelReportModal()">Cancelar</button>
+          <button type="submit" class="btn-danger">Confirmar denúncia</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- DELETE COMMENT MODAL -->
+  <div class="modal" id="deleteCommentModal">
+    <div class="modal-content" style="max-width: 400px;">
+      <button class="modal-close" type="button" onclick="toggleModal('deleteCommentModal', false)">✕</button>
+      <h3 class="section-title" style="margin-bottom: 8px;">Excluir comentário</h3>
+      <p style="font-size: 14px; color: var(--muted); margin-bottom: 22px;">Tem certeza que deseja excluir permanentemente este comentário?</p>
+      <div class="modal-actions-row">
+        <button type="button" class="btn-cancel-modal" onclick="toggleModal('deleteCommentModal', false)">Não, cancelar</button>
+        <button type="button" class="btn-danger" id="confirmDeleteCommentBtn">Sim, excluir</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    <span id="toastText"></span>
+  </div>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/artigo.js"></script>
+</body>
+
+</html>

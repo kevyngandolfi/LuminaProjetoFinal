@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumina — Recuperar Senha</title>
+  <link rel="icon" type="image/png" href="resources/icons/lumina_icon_L_star_page-0001.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/recuperar-senha.css" />
+</head>
+
+<body>
+  <div class="form-container">
+    <div
+      style="width: 48px; height: 48px; background: var(--orange); border-radius: 50%; margin: 0 auto 24px; position: relative;">
+      <div style="position: absolute; inset: 8px; border: 2px solid var(--white); border-radius: 50%;"></div>
+    </div>
+    <h1 class="form-title">Esqueceu sua senha?</h1>
+    <p style="font-size: 14px; color: var(--muted);">Digite seu e-mail acadêmico e enviaremos um link de recuperação.
+    </p>
+
+    <form id="recoverForm" novalidate>
+      <input type="email" id="recoverEmail" name="email" class="form-input" placeholder="seu.email@exemplo.com"
+        maxlength="100" autocomplete="email" required>
+      <button type="submit" class="btn-submit">Enviar link</button>
+    </form>
+
+    <a href="login.html" class="back-link">Voltar para o Login</a>
+  </div>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/auth.js"></script>
+</body>
+
+</html>

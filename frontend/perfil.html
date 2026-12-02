@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Lumina · Perfil da Pesquisadora</title>
+  <!-- Ícones: Tabler Icons (https://tabler.io/icons) via CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/2.44.0/tabler-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/perfil.css" />
+</head>
+
+<body>
+
+  <div class="page">
+    <div class="topbar">
+      <div class="logo">
+        <a href="index.html" class="logo">
+          <img src="resources/icons/lumina_icon_L_star_page-0001.jpg" alt="" class="logo-mark">
+        </a>
+        <span class="logo-name">Lumina</span>
+      </div>
+      <div class="topbar-actions">
+        <div class="notif-wrap">
+          <button class="btn-top" onclick="toggleNotifDropdown(event)" aria-label="Notificações">
+            <span class="material-symbols-outlined">
+              notifications
+            </span> <span class="bell-dot" id="bellCount">4</span>
+          </button>
+          <div class="notif-dropdown" id="notifDropdown">
+            <div class="notif-dd-header">
+              <span class="notif-dd-title">Notificações</span>
+              <button class="notif-dd-mark" onclick="markAllNotifRead()">Marcar todas como lidas</button>
+            </div>
+            <div class="notif-dd-list" id="notifList">
+              <div class="notif-dd-item unread" onclick="readNotif(this)">
+                <div class="notif-dd-icon ic-comment"><i class="ti ti-message-circle" aria-hidden="true"></i></div>
+                <div class="notif-dd-body">
+                  <p class="notif-dd-text"><strong>Julia Santos</strong> comentou no seu artigo e aguarda moderação.</p>
+                  <p class="notif-dd-time">há 10 minutos</p>
+                </div>
+              </div>
+              <div class="notif-dd-item unread" onclick="readNotif(this)">
+                <div class="notif-dd-icon ic-donation"><i class="ti ti-currency-dollar" aria-hidden="true"></i></div>
+                <div class="notif-dd-body">
+                  <p class="notif-dd-text"><strong>Doação de R$ 150,00</strong> recebida de um apoiador anônimo.</p>
+                  <p class="notif-dd-time">há 43 minutos</p>
+                </div>
+              </div>
+              <div class="notif-dd-item unread" onclick="readNotif(this)">
+                <div class="notif-dd-icon ic-follower"><i class="ti ti-user-plus" aria-hidden="true"></i></div>
+                <div class="notif-dd-body">
+                  <p class="notif-dd-text"><strong>Profa. Carla Duarte</strong> começou a seguir seu perfil.</p>
+                  <p class="notif-dd-time">há 1 hora</p>
+                </div>
+              </div>
+              <div class="notif-dd-item unread" onclick="readNotif(this)">
+                <div class="notif-dd-icon ic-publication"><i class="ti ti-file-text" aria-hidden="true"></i></div>
+                <div class="notif-dd-body">
+                  <p class="notif-dd-text"><strong>Dra. Renata Moura</strong>, que você segue, publicou um novo artigo.
+                  </p>
+                  <p class="notif-dd-time">há 5 horas</p>
+                </div>
+              </div>
+              <div class="notif-dd-item" onclick="readNotif(this)">
+                <div class="notif-dd-icon ic-donation"><i class="ti ti-currency-dollar" aria-hidden="true"></i></div>
+                <div class="notif-dd-body">
+                  <p class="notif-dd-text"><strong>Doação de R$ 80,00</strong> recebida de Carlos Menezes.</p>
+                  <p class="notif-dd-time">ontem</p>
+                </div>
+              </div>
+            </div>
+            <div class="notif-dd-footer"><a onclick="alert('Aqui abriria a tela completa de notificações.')">Ver todas
+                as notificações</a></div>
+          </div>
+        </div>
+        <button class="btn-top" onclick="goToProfile()"><i class="ti ti-user" aria-hidden="true"></i> <span
+            id="topbarName">Dra. Ana Costa</span></button>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="profile-block">
+        <div class="left-col">
+          <div class="avatar-wrap" id="avatarWrap">
+            <div class="avatar-initials" id="avatarInitials">AC</div>
+          </div>
+          <div class="info-tags">
+            <p class="info-tags-title">Formação</p>
+            <div class="tag-row" id="formacaoTags">
+              <span class="tag"><i class="ti ti-school" aria-hidden="true"></i>Doutorado</span>
+              <span class="tag"><i class="ti ti-building" aria-hidden="true"></i>USP</span>
+              <span class="tag"><i class="ti ti-certificate" aria-hidden="true"></i>Mestrado</span>
+              <span class="tag"><i class="ti ti-map-pin" aria-hidden="true"></i>São Paulo</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="right-col">
+          <div class="name-block">
+            <div class="name-row">
+              <p class="profile-name" id="profileName">Dra. Ana Costa</p>
+              <button class="btn-edit" onclick="openModal('editModal')"><i class="ti ti-edit" aria-hidden="true"></i>
+                Editar perfil</button>
+            </div>
+            <p class="profile-area"><i class="ti ti-microscope" aria-hidden="true"></i> Sociologia · Gênero e Ciência
+            </p>
+            <div class="followers-row">
+              <p class="fol-item"><span>34</span> seguidores</p>
+              <p class="fol-item"><span>12</span> seguindo</p>
+              <p class="fol-item"><span id="pubCount">3</span> publicações</p>
+            </div>
+          </div>
+
+          <div class="bio-block">
+            <p class="bio-label">Biografia</p>
+            <p class="bio-text" id="bioText">Pesquisadora em sociologia com foco em equidade de gênero na ciência
+              brasileira. Doutora pela USP, com pós-doutorado na Unicamp. Membro do grupo de pesquisa GêneroLab e
+              colaboradora do CNPq desde 2018.</p>
+            <div class="links-row">
+              <button class="link-btn"><i class="ti ti-external-link" aria-hidden="true"></i> Currículo Lattes</button>
+              <button class="link-btn"><i class="ti ti-brand-orcid" aria-hidden="true"></i> ORCID</button>
+              <button class="link-btn" id="contactBtn"><i class="ti ti-mail" aria-hidden="true"></i> <span
+                  id="contactText">Contato</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tabs-row">
+        <button class="tab active" onclick="switchTab('projetos',this)"><i class="ti ti-file-text"
+            aria-hidden="true"></i> Projetos <span class="tc" id="tabProjCount">3</span></button>
+        <button class="tab" onclick="switchTab('favoritos',this)"><i class="ti ti-star" aria-hidden="true"></i>
+          Favoritos <span class="tc" id="tabFavCount">3</span></button>
+        <button class="tab" onclick="switchTab('arquivados',this)"><i class="ti ti-archive" aria-hidden="true"></i>
+          Arquivados <span class="tc" id="tabArcCount">0</span></button>
+        <button class="tab" onclick="switchTab('financeiro',this)"><i class="ti ti-chart-bar" aria-hidden="true"></i>
+          Painel financeiro</button>
+      </div>
+
+      <!-- PROJETOS -->
+      <div id="tab-projetos" class="tab-content active">
+        <div class="proj-toolbar">
+          <p class="proj-toolbar-title">Seus artigos e pesquisas publicadas</p>
+          <button class="btn-upload" onclick="openModal('uploadModal')"><i class="ti ti-upload" aria-hidden="true"></i>
+            Novo artigo</button>
+        </div>
+        <div class="projects-grid" id="projGrid">
+          <div class="project-card" id="proj-1">
+            <div class="proj-top">
+              <p class="proj-title">Representatividade feminina na ciência brasileira</p>
+              <div class="proj-right">
+                <span class="proj-badge badge-green">Concluída</span>
+                <div class="proj-menu">
+
+                  <button class="btn-menu" onclick="toggleMenu('menu-1')" aria-label="opções">
+                    <span class="material-symbols-outlined">more_vert</span>
+                  </button>
+                  <div class="dropdown" id="menu-1">
+                    <button class="dd-item" onclick="closeMenus()"><i class="ti ti-edit" style="color:#c8522a;"
+                        aria-hidden="true"></i> Editar</button>
+                    <div class="dd-sep"></div>
+                    <button class="dd-item"
+                      onclick="openArchive('proj-1','Representatividade feminina na ciência brasileira')"><i
+                        class="ti ti-archive" style="color:#5f5e5a;" aria-hidden="true"></i> Arquivar</button>
+                    <button class="dd-item danger"
+                      onclick="openDelete('proj-1','Representatividade feminina na ciência brasileira')"><i
+                        class="ti ti-trash" aria-hidden="true"></i> Excluir</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="proj-meta"><span><i class="ti ti-calendar" aria-hidden="true"></i> 12/05/2025</span><span><i
+                  class="ti ti-eye" aria-hidden="true"></i> 3.200 views</span><span><i class="ti ti-currency-dollar"
+                  aria-hidden="true"></i> Financiado</span></div>
+            <p class="proj-desc">Análise da participação de mulheres em cargos de liderança científica no Brasil nas
+              últimas duas décadas, com dados do CNPq e entrevistas regionais.</p>
+          </div>
+
+          <div class="project-card" id="proj-2">
+            <div class="proj-top">
+              <p class="proj-title">Desigualdade de gênero no mercado de trabalho pós-pandemia</p>
+              <div class="proj-right">
+                <span class="proj-badge badge-amber">Em andamento</span>
+                <div class="proj-menu">
+                  <button class="btn-menu" onclick="toggleMenu('menu-2')" aria-label="opções"> <span
+                      class="material-symbols-outlined">more_vert</span>
+                  </button>
+                  <div class="dropdown" id="menu-2">
+                    <button class="dd-item" onclick="closeMenus()"><i class="ti ti-edit" style="color:#c8522a;"
+                        aria-hidden="true"></i> Editar</button>
+                    <div class="dd-sep"></div>
+                    <button class="dd-item"
+                      onclick="openArchive('proj-2','Desigualdade de gênero no mercado de trabalho pós-pandemia')"><i
+                        class="ti ti-archive" style="color:#5f5e5a;" aria-hidden="true"></i> Arquivar</button>
+                    <button class="dd-item danger"
+                      onclick="openDelete('proj-2','Desigualdade de gênero no mercado de trabalho pós-pandemia')"><i
+                        class="ti ti-trash" aria-hidden="true"></i> Excluir</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="proj-meta"><span><i class="ti ti-calendar" aria-hidden="true"></i> 03/01/2025</span><span><i
+                  class="ti ti-eye" aria-hidden="true"></i> 1.430 views</span><span><i class="ti ti-currency-dollar"
+                  aria-hidden="true"></i> Financiado</span></div>
+            <p class="proj-desc">Análise dos dados da PNAD Contínua sobre a recuperação assimétrica de empregos entre
+              homens e mulheres no período 2021-2024.</p>
+            <div class="progress-wrap">
+              <div class="progress-label"><span>Meta de financiamento</span><span>R$ 8.400 / R$ 15.000</span></div>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width:56%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-card" id="proj-3">
+            <div class="proj-top">
+              <p class="proj-title">Mulheres na liderança universitária: um estudo de caso</p>
+              <div class="proj-right">
+                <span class="proj-badge badge-gray">Encerrada</span>
+                <div class="proj-menu">
+                  <button class="btn-menu" onclick="toggleMenu('menu-3')" aria-label="opções"> <span
+                      class="material-symbols-outlined">more_vert</span>
+                  </button>
+                  <div class="dropdown" id="menu-3">
+                    <button class="dd-item" onclick="closeMenus()"><i class="ti ti-edit" style="color:#c8522a;"
+                        aria-hidden="true"></i> Editar</button>
+                    <div class="dd-sep"></div>
+                    <button class="dd-item"
+                      onclick="openArchive('proj-3','Mulheres na liderança universitária: um estudo de caso')"><i
+                        class="ti ti-archive" style="color:#5f5e5a;" aria-hidden="true"></i> Arquivar</button>
+                    <button class="dd-item danger"
+                      onclick="openDelete('proj-3','Mulheres na liderança universitária: um estudo de caso')"><i
+                        class="ti ti-trash" aria-hidden="true"></i> Excluir</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="proj-meta"><span><i class="ti ti-calendar" aria-hidden="true"></i> 07/2023</span><span><i
+                  class="ti ti-eye" aria-hidden="true"></i> 890 views</span></div>
+            <p class="proj-desc">Estudo qualitativo sobre trajetórias de reitoras e pró-reitoras em universidades
+              federais brasileiras entre 2010 e 2022.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAVORITOS -->
+      <div id="tab-favoritos" class="tab-content">
+        <div class="favs-grid" id="favsList">
+          <div class="fav-card" id="fav-1">
+            <div class="fav-icon"><i class="ti ti-file-text" aria-hidden="true"></i></div>
+            <div class="fav-body">
+              <p class="fav-title">Impacto das mudanças climáticas na biodiversidade da Mata Atlântica</p>
+              <p class="fav-author">Profa. Carla Duarte · Biologia</p>
+              <div class="fav-tags"><span class="fav-tag">Em andamento</span><span
+                  class="fav-tag">Financiado</span><span class="fav-tag">2025</span></div>
+            </div><button class="btn-unfav" onclick="removeFav('fav-1')" title="Remover favorito"><i class="ti ti-star"
+                aria-hidden="true"></i></button>
+          </div>
+          <div class="fav-card" id="fav-2">
+            <div class="fav-icon"><i class="ti ti-file-text" aria-hidden="true"></i></div>
+            <div class="fav-body">
+              <p class="fav-title">Detecção precoce de sepse via biomarcadores inflamatórios</p>
+              <p class="fav-author">Dra. Renata Moura · Medicina</p>
+              <div class="fav-tags"><span class="fav-tag">Em andamento</span><span class="fav-tag">2024</span></div>
+            </div><button class="btn-unfav" onclick="removeFav('fav-2')" title="Remover favorito"><i class="ti ti-star"
+                aria-hidden="true"></i></button>
+          </div>
+          <div class="fav-card" id="fav-3">
+            <div class="fav-icon"><i class="ti ti-file-text" aria-hidden="true"></i></div>
+            <div class="fav-body">
+              <p class="fav-title">Algoritmos de otimização aplicados à engenharia estrutural</p>
+              <p class="fav-author">Eng. Fernanda Lima · Engenharia</p>
+              <div class="fav-tags"><span class="fav-tag">Concluída</span><span class="fav-tag">2024</span></div>
+            </div><button class="btn-unfav" onclick="removeFav('fav-3')" title="Remover favorito"><i class="ti ti-star"
+                aria-hidden="true"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ARQUIVADOS -->
+      <div id="tab-arquivados" class="tab-content">
+        <div class="archived-note"><i class="ti ti-info-circle" aria-hidden="true"></i> Artigos arquivados ficam ocultos
+          do seu perfil público, mas você pode desarquivá-los a qualquer momento.</div>
+        <div class="projects-grid" id="arcGrid">
+          <div class="empty-state" id="arcEmpty"><i class="ti ti-archive" aria-hidden="true"></i>
+            <p>Nenhum artigo arquivado ainda.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAINEL FINANCEIRO -->
+      <div id="tab-financeiro" class="tab-content">
+        <div class="fin-summary">
+          <div class="fin-card">
+            <p class="fin-card-label"><i class="ti ti-coins" aria-hidden="true"></i> Total recebido</p>
+            <p class="fin-card-value">R$ 11.240</p>
+            <p class="fin-card-sub">em todos os projetos</p>
+          </div>
+          <div class="fin-card">
+            <p class="fin-card-label"><i class="ti ti-users" aria-hidden="true"></i> Apoiadores</p>
+            <p class="fin-card-value">38</p>
+            <p class="fin-card-sub">contribuições únicas</p>
+          </div>
+          <div class="fin-card">
+            <p class="fin-card-label"><i class="ti ti-clock" aria-hidden="true"></i> Último recebimento</p>
+            <p class="fin-card-value">R$ 150</p>
+            <p class="fin-card-sub">há 2 dias · via Pix</p>
+          </div>
+        </div>
+
+        <div class="fin-block">
+          <p class="fin-section-title"><i class="ti ti-target" aria-hidden="true"></i> Projetos com meta de
+            financiamento</p>
+          <div class="proj-fin-card">
+            <div class="proj-fin-top">
+              <p class="proj-fin-title">Desigualdade de gênero no mercado de trabalho pós-pandemia</p>
+              <p class="proj-fin-total">R$ 8.400 / R$ 15.000</p>
+            </div>
+            <div class="proj-fin-meta">
+              <span><i class="ti ti-calendar" aria-hidden="true"></i> Meta até 12/2025</span>
+              <span><i class="ti ti-users" aria-hidden="true"></i> 24 apoiadores</span>
+              <span style="color:#c8522a;"><i class="ti ti-chart-pie" aria-hidden="true"></i> 56% atingida</span>
+            </div>
+            <div class="progress-bar" style="margin-bottom:10px;">
+              <div class="progress-fill" style="width:56%"></div>
+            </div>
+            <div class="donations-list">
+              <div class="donation-row">
+                <div class="donation-who">
+                  <div class="mini-av">JS</div>
+                  <div>
+                    <p class="donation-name">Julia Santos</p>
+                    <p class="donation-date">08/06/2025</p>
+                  </div>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span class="donation-method">Pix</span>
+                  <span class="donation-val">+ R$ 150</span>
+                </div>
+              </div>
+              <div class="donation-row">
+                <div class="donation-who">
+                  <div class="mini-av" style="background:#E1F5EE;color:#085041;">PR</div>
+                  <div>
+                    <p class="donation-name">Paulo Ribeiro</p>
+                    <p class="donation-date">05/06/2025</p>
+                  </div>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span class="donation-method">PayPal</span>
+                  <span class="donation-val">+ R$ 300</span>
+                </div>
+              </div>
+              <div class="donation-row">
+                <div class="donation-who">
+                  <div class="mini-av" style="background:#EAF3DE;color:#27500A;">MC</div>
+                  <div>
+                    <p class="donation-name">Maria Carvalho</p>
+                    <p class="donation-date">01/06/2025</p>
+                  </div>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span class="donation-method">Pix</span>
+                  <span class="donation-val">+ R$ 80</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fin-block">
+          <p class="fin-section-title"><i class="ti ti-heart" aria-hidden="true"></i> Doações diretas por artigo</p>
+          <div class="proj-fin-card">
+            <div class="proj-fin-top">
+              <p class="proj-fin-title">Representatividade feminina na ciência brasileira</p>
+              <p class="proj-fin-total">R$ 2.840 recebidos</p>
+            </div>
+            <div class="proj-fin-meta">
+              <span><i class="ti ti-users" aria-hidden="true"></i> 14 apoiadores</span>
+              <span><i class="ti ti-calendar" aria-hidden="true"></i> Última doação em 03/06/2025</span>
+            </div>
+            <div class="donations-list">
+              <div class="donation-row">
+                <div class="donation-who">
+                  <div class="mini-av" style="background:#FAEEDA;color:#633806;">LF</div>
+                  <div>
+                    <p class="donation-name">Lucas Ferreira</p>
+                    <p class="donation-date">03/06/2025</p>
+                  </div>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span class="donation-method">PayPal</span>
+                  <span class="donation-val">+ R$ 200</span>
+                </div>
+              </div>
+              <div class="donation-row">
+                <div class="donation-who">
+                  <div class="mini-av">RM</div>
+                  <div>
+                    <p class="donation-name">Renata Moura</p>
+                    <p class="donation-date">28/05/2025</p>
+                  </div>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span class="donation-method">Pix</span>
+                  <span class="donation-val">+ R$ 50</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL EDITAR PERFIL -->
+  <div class="overlay" id="editModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-top">
+          <div class="modal-icon mi-edit"><i class="ti ti-user-edit" aria-hidden="true"></i></div>
+          <button class="btn-close" onclick="closeModal('editModal')" aria-label="fechar"><i class="ti ti-x"
+              aria-hidden="true"></i></button>
+        </div>
+        <p class="modal-title">Editar perfil</p>
+        <p class="modal-sub">Atualize sua foto, formação, biografia e contato.</p>
+      </div>
+      <div class="modal-body">
+
+        <div class="avatar-edit-wrap">
+          <div class="avatar-edit-preview" id="avatarPreview"><span class="ph">AC</span></div>
+          <button class="btn-change-photo" onclick="document.getElementById('photoInput').click()">
+            <i class="ti ti-camera" aria-hidden="true"></i> Alterar foto
+          </button>
+          <input type="file" id="photoInput" accept="image/*" style="display:none;" onchange="previewPhoto(this)">
+        </div>
+
+        <div class="field">
+          <label>Nome de exibição <span class="req">*</span></label>
+          <input type="text" id="editName" value="Dra. Ana Costa" maxlength="250">
+        </div>
+
+        <div class="field">
+          <label>Formação <span class="opt">(tags exibidas no seu perfil)</span></label>
+          <div class="tags-edit-wrap" id="tagsEditWrap"></div>
+          <div class="tag-add-row">
+            <input type="text" id="newTagInput" placeholder="Ex: Pós-doutorado, Unicamp...">
+            <button class="btn-add-tag" onclick="addTag()">Adicionar</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Biografia <span class="opt">(máx. 500 caracteres)</span></label>
+          <textarea id="editBio" maxlength="500"
+            oninput="document.getElementById('bioCharCount').textContent=this.value.length"></textarea>
+          <p class="char-hint"><span id="bioCharCount">0</span>/500</p>
+        </div>
+
+        <div class="field">
+          <label>E-mail de contato <span class="req">*</span></label>
+          <input type="email" id="editContact" placeholder="seuemail@instituicao.edu.br">
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <button class="btn-modal-cancel" onclick="closeModal('editModal')">Cancelar</button>
+        <button class="btn-modal-primary" onclick="saveProfile()"><i class="ti ti-device-floppy" aria-hidden="true"></i>
+          Salvar alterações</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL UPLOAD -->
+  <div class="overlay" id="uploadModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-top">
+          <div class="modal-icon mi-upload"><i class="ti ti-upload" aria-hidden="true"></i></div>
+          <button class="btn-close" onclick="closeModal('uploadModal')" aria-label="fechar"><i class="ti ti-x"
+              aria-hidden="true"></i></button>
+        </div>
+        <p class="modal-title">Publicar novo artigo</p>
+        <p class="modal-sub">Envie o arquivo PDF e preencha as informações do seu trabalho.</p>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label>Arquivo PDF <span class="req">*</span></label>
+          <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+            <i class="ti ti-file-upload" aria-hidden="true"></i>
+            <p>Clique para selecionar ou arraste o PDF aqui</p>
+            <span>Máximo 50 MB · somente PDF</span>
+            <p class="file-chosen" id="fileChosen"></p>
+            <input type="file" id="fileInput" accept=".pdf" onchange="showFile(this)">
+          </div>
+        </div>
+        <div class="field">
+          <label>Título do artigo <span class="req">*</span></label>
+          <input type="text" placeholder="Ex: Representatividade feminina na ciência brasileira" maxlength="300"
+            id="uploadTitle" oninput="updateUploadBtn()">
+        </div>
+        <div class="field">
+          <label>Autoras <span class="req">*</span></label>
+          <input type="text" placeholder="Ex: Ana Costa, Carla Duarte" maxlength="500">
+        </div>
+        <div class="field">
+          <label>Resumo <span class="req">*</span></label>
+          <textarea placeholder="Descreva brevemente o artigo..." maxlength="2000" id="uploadResumo"
+            oninput="updateUploadBtn(); this.nextElementSibling.textContent=this.value.length+'/2000'"></textarea>
+          <p class="char-hint">0/2000</p>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Área de atuação <span class="req">*</span></label>
+            <select>
+              <option value="">Selecione...</option>
+              <option>Sociologia</option>
+              <option>Biologia</option>
+              <option>Engenharia</option>
+              <option>Medicina</option>
+              <option>Física</option>
+              <option>Educação</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Status <span class="req">*</span></label>
+            <select>
+              <option>Em andamento</option>
+              <option>Concluída</option>
+              <option>Encerrada</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label>Licença Creative Commons <span class="req">*</span></label>
+          <div class="license-grid">
+            <div class="license-opt selected" onclick="selectLicense(this)">
+              <p>CC BY</p><span>Atribuição</span>
+            </div>
+            <div class="license-opt" onclick="selectLicense(this)">
+              <p>CC BY-SA</p><span>Compartilha igual</span>
+            </div>
+            <div class="license-opt" onclick="selectLicense(this)">
+              <p>CC BY-NC</p><span>Não comercial</span>
+            </div>
+            <div class="license-opt" onclick="selectLicense(this)">
+              <p>CC BY-ND</p><span>Sem derivações</span>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label>Palavras-chave <span class="opt">(opcional)</span></label>
+          <input type="text" placeholder="Ex: gênero, ciência, equidade (separadas por vírgula)">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Título da meta <span class="opt">(opcional)</span></label>
+            <input type="text" id="uploadMetaTitulo" placeholder="Ex: Fase 1: Coleta de Dados" maxlength="150">
+          </div>
+          <div class="field">
+            <label>Valor da meta (R$) <span class="opt">(opcional)</span></label>
+            <input type="number" id="uploadMetaValor" placeholder="Ex: 5000" min="0" step="0.01">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-modal-cancel" onclick="closeModal('uploadModal')">Cancelar</button>
+        <button class="btn-modal-primary" id="uploadBtn" onclick="submitUpload()"><i class="ti ti-upload"
+            aria-hidden="true"></i> Publicar artigo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL EDITAR ARTIGO / ADICIONAR META -->
+  <div class="overlay" id="editArticleModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-top">
+          <div class="modal-icon mi-edit"><i class="ti ti-edit" aria-hidden="true"></i></div>
+          <button class="btn-close" onclick="closeModal('editArticleModal')" aria-label="fechar"><i class="ti ti-x"
+              aria-hidden="true"></i></button>
+        </div>
+        <p class="modal-title">Editar artigo &amp; metas</p>
+        <p class="modal-sub">Atualize os dados do artigo ou adicione uma nova meta de desenvolvimento.</p>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label>Título do artigo <span class="req">*</span></label>
+          <input type="text" id="editArtTitle" maxlength="300">
+        </div>
+        <div class="field">
+          <label>Resumo <span class="req">*</span></label>
+          <textarea id="editArtResumo" maxlength="2000"></textarea>
+        </div>
+        <div class="field">
+          <label>Status</label>
+          <select id="editArtStatus">
+            <option value="EM_ANDAMENTO">Em andamento</option>
+            <option value="CONCLUIDA">Concluída</option>
+            <option value="ENCERRADA">Encerrada</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Nova meta — Título <span class="opt">(opcional)</span></label>
+            <input type="text" id="editArtMetaTitulo" placeholder="Ex: Compra de Servidor Dedicado" maxlength="150">
+          </div>
+          <div class="field">
+            <label>Nova meta — Valor (R$) <span class="opt">(opcional)</span></label>
+            <input type="number" id="editArtMetaValor" placeholder="Ex: 5000" min="0" step="0.01">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-modal-cancel" onclick="closeModal('editArticleModal')">Cancelar</button>
+        <button class="btn-modal-primary" id="saveEditArtBtn" onclick="submitEditArticle()"><i class="ti ti-device-floppy"
+            aria-hidden="true"></i> Salvar alterações</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL EXCLUIR -->
+  <div class="overlay" id="deleteModal">
+    <div class="modal" style="max-width:380px;">
+      <div class="modal-header">
+        <div class="modal-top">
+          <div class="modal-icon mi-danger"><i class="ti ti-trash" aria-hidden="true"></i></div>
+          <button class="btn-close" onclick="closeModal('deleteModal')" aria-label="fechar"><i class="ti ti-x"
+              aria-hidden="true"></i></button>
+        </div>
+        <p class="modal-title">Excluir artigo?</p>
+        <p class="modal-sub">Essa ação não pode ser desfeita. O artigo será removido permanentemente da plataforma.</p>
+      </div>
+      <div class="modal-body">
+        <div class="confirm-preview" id="deletePreview"></div>
+        <div class="field">
+          <label>Por que você quer excluir? <span class="opt">(opcional)</span></label>
+          <select>
+            <option value="">Selecione um motivo...</option>
+            <option>Conteúdo desatualizado</option>
+            <option>Erro nas informações</option>
+            <option>Publicado por engano</option>
+            <option>Substituído por nova versão</option>
+            <option>Outro</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-modal-cancel" onclick="closeModal('deleteModal')">Cancelar</button>
+        <button class="btn-modal-danger" onclick="confirmDelete()"><i class="ti ti-trash" aria-hidden="true"></i>
+          Excluir artigo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ARQUIVAR -->
+  <div class="overlay" id="archiveModal">
+    <div class="modal" style="max-width:380px;">
+      <div class="modal-header">
+        <div class="modal-top">
+          <div class="modal-icon mi-archive"><i class="ti ti-archive" aria-hidden="true"></i></div>
+          <button class="btn-close" onclick="closeModal('archiveModal')" aria-label="fechar"><i class="ti ti-x"
+              aria-hidden="true"></i></button>
+        </div>
+        <p class="modal-title">Arquivar artigo?</p>
+        <p class="modal-sub">O artigo ficará oculto do seu perfil público. Você pode desarquivá-lo quando quiser na aba
+          "Arquivados".</p>
+      </div>
+      <div class="modal-body">
+        <div class="confirm-preview confirm-preview-archive" id="archivePreview"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-modal-cancel" onclick="closeModal('archiveModal')">Cancelar</button>
+        <button class="btn-modal-archive" onclick="confirmArchive()"><i class="ti ti-archive" aria-hidden="true"></i>
+          Arquivar artigo</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"><i class="ti ti-check" aria-hidden="true"></i> <span id="toastMsg">Alterações
+      salvas!</span></div>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/perfil.js"></script>
+</body>
+
+</html>

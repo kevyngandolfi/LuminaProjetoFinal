@@ -1,0 +1,32 @@
+services:
+  # Banco de dados MariaDB, ja com o script do Lumina carregado na primeira subida
+  db:
+    image: mariadb:10.11
+    container_name: lumina-db
+    environment:
+      # O ConnectionFactory usa root sem senha, entao deixamos igual aqui
+      MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: "1"
+      MARIADB_DATABASE: test_lumina
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - lumina-dados:/var/lib/mysql
+      # O nome do arquivo tem acento, entao mapeio pra um nome simples
+      - "./BD_Físico_Lumina1.2.sql:/docker-entrypoint-initdb.d/01-lumina.sql:ro"
+    ports:
+      # Porta 3307 no seu PC pra nao brigar com o MySQL do XAMPP (3306)
+      - "3307:3306"
+      # A porta do Tomcat fica aqui porque ele usa a rede deste container
+      - "8080:8080"
+
+  # Aplicacao Java (Tomcat 11)
+  app:
+    build: .
+    container_name: lumina-app
+    depends_on:
+      - db
+    # Truque pra nao precisar mexer no codigo: o Tomcat usa a mesma rede do banco,
+    # entao o "localhost" do ConnectionFactory enxerga o MariaDB normalmente
+    network_mode: "service:db"
+
+volumes:
+  lumina-dados:

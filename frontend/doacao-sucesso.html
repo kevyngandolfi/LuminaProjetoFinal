@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumina — Doação Confirmada</title>
+  <link rel="icon" type="image/png" href="resources/icons/lumina_icon_L_star_page-0001.jpg" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/doacao-sucesso.css" />
+</head>
+
+<body>
+  <div class="success-container">
+    <div class="sim-notice">
+      <strong>Ambiente Acadêmico Simulado:</strong> Comprovante gerado via padrão técnico BRCode do Banco Central (EMV / CRC16-CCITT), sem movimentação financeira real.
+    </div>
+
+    <div class="success-icon">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+        stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+    </div>
+
+    <h1 class="success-title">Apoio confirmado!</h1>
+    <p class="success-subtitle" id="receiptSubtitle">
+      Obrigado! O seu apoio financeiro vai ajudar diretamente a pesquisadora a bater a meta da pesquisa.
+    </p>
+
+    <div class="receipt-card">
+      <div class="receipt-header">Comprovante Pix — Padrão BRCode BACEN</div>
+      <div class="receipt-row">
+        <span>Valor do apoio</span>
+        <strong class="receipt-highlight" id="recValor">R$ 0,00</strong>
+      </div>
+      <div class="receipt-row">
+        <span>Pesquisadora</span>
+        <strong id="recAutora">—</strong>
+      </div>
+      <div class="receipt-row">
+        <span>Artigo apoiado</span>
+        <strong id="recArtigo">Carregando...</strong>
+      </div>
+      <div class="receipt-row">
+        <span>CPF (simulado)</span>
+        <span id="recCpf">***.456.789-**</span>
+      </div>
+      <div class="receipt-row">
+        <span>Identificador (txid)</span>
+        <code id="recTxid">—</code>
+      </div>
+      <div class="receipt-row">
+        <span>Checksum BACEN</span>
+        <code id="recCrc">CRC16-CCITT</code>
+      </div>
+      <div class="receipt-row">
+        <span>Data e hora</span>
+        <span id="recData">—</span>
+      </div>
+    </div>
+
+    <div class="meta-impact-box" id="recMetaBox" style="display: none;">
+      <div class="meta-impact-header">
+        <span id="recMetaTitulo">Progresso atualizado da meta</span>
+        <strong id="recMetaValores">0%</strong>
+      </div>
+      <div class="meta-progress-bar">
+        <div class="meta-progress-fill" id="recMetaFill" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <a href="artigo.html" class="btn-submit" id="backToArticleBtn">Voltar para o Artigo</a>
+  </div>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/institucional.js"></script>
+</body>
+
+</html>

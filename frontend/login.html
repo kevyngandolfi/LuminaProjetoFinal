@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumina — Entrar</title>
+  <link rel="icon" type="image/png" href="resources/icons/lumina_icon_L_star_page-0001.jpg" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/login.css" />
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+          <img src="resources/icons/lumina_icon_L_star_page-0001.jpg" alt="" class="logo-mark">
+      </a>
+    </div>
+  </header>
+
+  <main class="login-section">
+    <div class="form-container">
+      <div class="form-header">
+        <h1 class="form-title">Bem-vinda de volta</h1>
+        <p style="font-size: 14px; color: var(--muted);">Acesse sua conta para continuar</p>
+      </div>
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="email">E-mail</label>
+          <input type="email" id="email" name="email" class="form-input" placeholder="seu.nome@exemplo.com"
+            maxlength="100" autocomplete="email" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="senha">Senha</label>
+          <input type="password" id="senha" name="senha" class="form-input" placeholder="••••••••"
+            maxlength="100" autocomplete="current-password" required>
+        </div>
+        <div style="text-align: right; margin-bottom: 24px;">
+          <a href="recuperar-senha.html" style="font-size: 13px; color: var(--orange); font-weight: 500;">Esqueci minha
+            senha</a>
+        </div>
+        <button type="submit" class="btn-submit">Login</button>
+        <div class="form-footer">
+          <span>Não tem uma conta? <a href="cadastro.html">Cadastre-se</a></span>
+          <span style="font-size: 12px; border-top: 1px solid var(--line); padding-top: 12px;">Acesso restrito: <a
+              href="painel-admin.html" style="color: var(--muted);">Área do Administrador</a></span>
+        </div>
+      </form>
+    </div>
+  </main>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/auth.js"></script>
+</body>
+
+</html>

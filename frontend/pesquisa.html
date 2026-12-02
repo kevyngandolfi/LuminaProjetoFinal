@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pesquisas — Lumina</title>
+  <link rel="icon" type="image/png" href="resources/icons/lumina_icon_L_star_page-0001.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/pesquisa.css" />
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="index.html" class="logo">
+          <img src="resources/icons/lumina_icon_L_star_page-0001.jpg" alt="" class="logo-mark">
+        </a>
+        <nav class="nav">
+          <ul class="nav-links">
+            <li><a href="pesquisa.html" class="active">Pesquisas</a></li>
+            <li><a href="quem-somos.html">Quem somos</a></li>
+            <li><a href="contato.html">Contato</a></li>
+          </ul>
+
+          <div id="nav-auth-container" style="display: flex; gap: 12px; align-items: center;">
+            <button class="btn-nav btn-nav-ghost" onclick="window.location.href='login.html'">Entrar</button>
+            <button class="btn-nav btn-nav-fill" onclick="window.location.href='cadastro.html'">Cadastrar</button>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-header">
+    <div class="container">
+      <div class="page-header-inner">
+        <div>
+          <p class="page-eyebrow">Repositório científico</p>
+          <h1 class="page-title">Pesquisas &amp; Artigos</h1>
+          <p class="page-sub">Explore trabalhos científicos publicados por pesquisadoras de todo o Brasil.</p>
+        </div>
+        <span class="result-count"><strong>4.823</strong> publicações encontradas</span>
+      </div>
+
+      <div class="search-bar" style="max-width:680px; margin-bottom: 24px;">
+        <svg style="margin-left:14px;flex-shrink:0;color:var(--muted)" width="15" height="15" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <input class="search-bar-input" type="text" placeholder="Buscar por título, autora ou palavra-chave…" />
+        <div class="search-bar-divider"></div>
+        <button class="search-bar-adv">Busca avançada</button>
+        <button class="search-bar-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          Buscar
+        </button>
+      </div>
+
+      <div class="adv-panel" id="advPanel">
+        <label class="adv-field">
+          <span>Área</span>
+          <select id="advArea"></select>
+        </label>
+        <label class="adv-field">
+          <span>Status</span>
+          <select id="advStatus">
+            <option value="">Todos</option>
+            <option value="status-andamento">Em andamento</option>
+            <option value="status-concluida">Concluída</option>
+            <option value="status-encerrada">Encerrada</option>
+          </select>
+        </label>
+        <label class="adv-field">
+          <span>Publicado de</span>
+          <input type="date" id="advDe" />
+        </label>
+        <label class="adv-field">
+          <span>até</span>
+          <input type="date" id="advAte" />
+        </label>
+      </div>
+
+      <div class="areas-strip">
+        <button class="area-chip active">Todas <span class="area-chip-count">4.823</span></button>
+        <button class="area-chip">Bioinformática <span class="area-chip-count">312</span></button>
+        <button class="area-chip">Microbiologia <span class="area-chip-count">248</span></button>
+        <button class="area-chip">Neurociência <span class="area-chip-count">195</span></button>
+        <button class="area-chip">Ecologia <span class="area-chip-count">180</span></button>
+        <button class="area-chip">Química <span class="area-chip-count">162</span></button>
+        <button class="area-chip">Física Médica <span class="area-chip-count">99</span></button>
+        <button class="area-chip">Biotecnologia <span class="area-chip-count">211</span></button>
+        <button class="area-chip">Farmácia <span class="area-chip-count">143</span></button>
+        <button class="area-chip">Ciências Sociais <span class="area-chip-count">137</span></button>
+        <button class="area-chip">Medicina <span class="area-chip-count">289</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="layout">
+
+      <aside class="sidebar">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+          <span style="font-size:13px;font-weight:500;">Filtros</span>
+          <button class="filter-clear">Limpar todos</button>
+        </div>
+
+        <div class="filter-block">
+          <div class="filter-title">Status da pesquisa</div>
+          <div class="filter-options">
+            <label class="filter-option">
+              <input type="checkbox" data-status="status-andamento" checked />
+              <label>Em andamento</label>
+              <span class="filter-count">1.204</span>
+            </label>
+            <label class="filter-option">
+              <input type="checkbox" data-status="status-concluida" checked />
+              <label>Concluída</label>
+              <span class="filter-count">3.019</span>
+            </label>
+            <label class="filter-option">
+              <input type="checkbox" data-status="status-encerrada" checked />
+              <label>Encerrada</label>
+              <span class="filter-count">600</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="filter-block">
+          <div class="filter-title">Suporte financeiro</div>
+          <div class="filter-radio-group">
+            <label class="filter-radio">
+              <input type="radio" name="financ" data-meta="" checked />
+              <label>Todos</label>
+            </label>
+            <label class="filter-radio">
+              <input type="radio" name="financ" data-meta="true" />
+              <label>Com meta de financiamento</label>
+            </label>
+            <label class="filter-radio">
+              <input type="radio" name="financ" data-meta="false" />
+              <label>Sem financiamento</label>
+            </label>
+          </div>
+        </div>
+
+        <div class="filter-block">
+          <div class="filter-title">Data de publicação</div>
+          <div class="filter-options">
+            <label class="filter-option">
+              <input type="checkbox" data-periodo="mes" /> <!-- Último mês -->
+              <label>Último mês</label>
+            </label>
+            <label class="filter-option">
+              <input type="checkbox" data-periodo="6meses" /> <!-- Últimos 6 meses -->
+              <label>Últimos 6 meses</label>
+            </label>
+            <label class="filter-option">
+              <input type="checkbox" data-periodo="ano" /> <!-- Último ano -->
+              <label>Último ano</label>
+            </label>
+            <label class="filter-option">
+              <input type="checkbox" data-periodo="antigo" /> <!-- Mais de 1 ano -->
+              <label>Mais de 1 ano</label>
+            </label>
+          </div>
+        </div>
+
+        <div class="filter-block">
+          <div class="filter-title">Instituição</div>
+          <div class="filter-options">
+            <label class="filter-option">
+              <input type="checkbox" data-inst="USP" />
+              <label>USP</label>
+              <span class="filter-count">412</span>
+            </label>
+            <label class="filter-option">
+              <input type="checkbox" data-inst="UNICAMP" />
+              <label>UNICAMP</label>
+              <span class="filter-count">298</span>
+            </label>
+            <label class="filter-option">
+              <input type="checkbox" data-inst="UFRJ" />
+              <label>UFRJ</label>
+              <span class="filter-count">253</span>
+            </label>
+            <label class="filter-option">
+              <input type="checkbox" data-inst="UFMG" />
+              <label>UFMG</label>
+              <span class="filter-count">187</span>
+            </label>
+            <label class="filter-option">
+              <input type="checkbox" data-inst="UnB" />
+              <label>UnB</label>
+              <span class="filter-count">164</span>
+            </label>
+            <label class="filter-option">
+              <input type="checkbox" data-inst="UFAM" />
+              <label>UFAM</label>
+              <span class="filter-count">98</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="filter-block">
+          <div class="filter-title">Visualizações</div>
+          <div class="filter-range">
+            <input type="range" class="range-views" min="0" max="10000" value="0" step="100" />
+            <div class="filter-range-labels">
+              <span>0</span>
+              <span class="range-valor">Qualquer</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <main>
+        <div class="results-header">
+          <div class="active-filters" id="activeFilters"></div>
+          <select class="sort-select">
+            <option value="relevancia">Ordenar: Relevância</option>
+            <option value="recentes">Mais recentes</option>
+            <option value="visualizados">Mais visualizados</option>
+            <option value="apoiados">Mais apoiados</option>
+          </select>
+        </div>
+
+        <div class="research-list">
+
+          <article class="research-item" onclick="window.location.href='artigo.html'">
+            <div>
+              <div class="item-meta-top">
+                <span class="item-status status-andamento">Em andamento</span>
+                <span class="item-area">Bioinformática</span>
+                <span class="item-date">· 12 mai. 2025</span>
+              </div>
+              <h2 class="item-title">Análise transcriptômica diferencial em células tumorais de mama via RNA-Seq de
+                terceira geração</h2>
+              <p class="item-abstract">Investigação dos perfis de expressão gênica em resposta a terapias-alvo em
+                linhagens celulares MCF-7. Este estudo integra análise comparativa entre diferentes condições de
+                tratamento e identifica vias de sinalização diferencialmente ativadas.</p>
+              <div class="item-keywords">
+                <span class="keyword-chip">RNA-Seq</span>
+                <span class="keyword-chip">câncer de mama</span>
+                <span class="keyword-chip">expressão gênica</span>
+                <span class="keyword-chip">MCF-7</span>
+              </div>
+              <div class="item-author">
+                <div class="item-author-avatar"
+                  style="background: linear-gradient(135deg,#C47B5A,#8B4A2F);border-radius:50%;width:26px;height:26px;flex-shrink:0;">
+                </div>
+                <span class="item-author-name">Dra. Ana Costa</span>
+                <span class="item-author-sep">·</span>
+                <span class="item-author-inst">USP — Bioinformática</span>
+              </div>
+            </div>
+            <div class="item-aside">
+              <div class="item-stats">
+                <div class="item-stat">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                  8.412 views
+                </div>
+                <div class="item-stat">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                  </svg>
+                  34 comentários
+                </div>
+              </div>
+              <div class="funding-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <line x1="12" y1="1" x2="12" y2="23" />
+                  <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                </svg>
+                Meta ativa
+              </div>
+              <button class="btn-support" onclick="window.location.href='artigo.html'; event.stopPropagation();">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <line x1="12" y1="1" x2="12" y2="23" />
+                  <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                </svg>
+                Apoiar
+              </button>
+            </div>
+          </article>
+
+          <article class="research-item" onclick="window.location.href='artigo.html'">
+            <div>
+              <div class="item-meta-top">
+                <span class="item-status status-concluida">Concluída</span>
+                <span class="item-area">Microbiologia</span>
+                <span class="item-date">· 3 mai. 2025</span>
+              </div>
+              <h2 class="item-title">Diversidade do microbioma intestinal em populações amazônicas: caracterização
+                metagenômica comparativa</h2>
+              <p class="item-abstract">Caracterização metagenômica comparativa entre comunidades indígenas e urbanas na
+                região Norte. Os resultados indicam diferenças significativas na composição de filos bacterianos
+                associadas a padrões alimentares tradicionais.</p>
+              <div class="item-keywords">
+                <span class="keyword-chip">Metagenômica</span>
+                <span class="keyword-chip">microbioma</span>
+                <span class="keyword-chip">Amazônia</span>
+                <span class="keyword-chip">populações indígenas</span>
+              </div>
+              <div class="item-author">
+                <div class="item-author-avatar"
+                  style="background: linear-gradient(135deg,#6B8E6B,#3A5A3A);border-radius:50%;width:26px;height:26px;flex-shrink:0;">
+                </div>
+                <span class="item-author-name">Dra. Mariana Souza</span>
+                <span class="item-author-sep">·</span>
+                <span class="item-author-inst">UFAM — Microbiologia</span>
+              </div>
+            </div>
+            <div class="item-aside">
+              <div class="item-stats">
+                <div class="item-stat">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                  5.230 views
+                </div>
+                <div class="item-stat">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                  </svg>
+                  19 comentários
+                </div>
+              </div>
+              <button class="btn-support" onclick="window.location.href='artigo.html'; event.stopPropagation();">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <line x1="12" y1="1" x2="12" y2="23" />
+                  <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                </svg>
+                Apoiar
+              </button>
+            </div>
+          </article>
+
+          <article class="research-item" onclick="window.location.href='artigo.html'">
+            <div>
+              <div class="item-meta-top">
+                <span class="item-status status-andamento">Em andamento</span>
+                <span class="item-area">Neurociência</span>
+                <span class="item-date">· 28 abr. 2025</span>
+              </div>
+              <h2 class="item-title">Identificação de biomarcadores proteicos na doença de Alzheimer precoce por
+                espectrometria de massas</h2>
+              <p class="item-abstract">Análise quantitativa por espectrometria de massas em amostras de líquor
+                cefalorraquidiano de pacientes com comprometimento cognitivo leve. Busca por painel de proteínas com
+                valor diagnóstico e prognóstico para Alzheimer.</p>
+              <div class="item-keywords">
+                <span class="keyword-chip">Proteômica</span>
+                <span class="keyword-chip">Alzheimer</span>
+                <span class="keyword-chip">biomarcadores</span>
+                <span class="keyword-chip">LCR</span>
+              </div>
+              <div class="item-author">
+                <div class="item-author-avatar"
+                  style="background: linear-gradient(135deg,#8B7BA0,#5A4A70);border-radius:50%;width:26px;height:26px;flex-shrink:0;">
+                </div>
+                <span class="item-author-name">Dra. Fernanda Lima</span>
+                <span class="item-author-sep">·</span>
+                <span class="item-author-inst">UNICAMP — Neurociência</span>
+              </div>
+            </div>
+            <div class="item-aside">
+              <div class="item-stats">
+                <div class="item-stat">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                  12.087 views
+                </div>
+                <div class="item-stat">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                  </svg>
+                  57 comentários
+                </div>
+              </div>
+              <div class="funding-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <line x1="12" y1="1" x2="12" y2="23" />
+                  <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                </svg>
+                Meta ativa
+              </div>
+              <button class="btn-support" onclick="window.location.href='artigo.html'; event.stopPropagation();">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <line x1="12" y1="1" x2="12" y2="23" />
+                  <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                </svg>
+                Apoiar
+              </button>
+            </div>
+          </article>
+
+          <article class="research-item" onclick="window.location.href='artigo.html'">
+            <div>
+              <div class="item-meta-top">
+                <span class="item-status status-concluida">Concluída</span>
+                <span class="item-area">Ecologia</span>
+                <span class="item-date">· 15 abr. 2025</span>
+              </div>
+              <h2 class="item-title">Impacto das mudanças climáticas na fenologia de espécies endêmicas do Cerrado
+                brasileiro</h2>
+              <p class="item-abstract">Modelagem preditiva baseada em dados de longo prazo coletados em áreas de
+                conservação no Planalto Central. Análise de alterações fenológicas em resposta a variações climáticas
+                registradas nos últimos 30 anos.</p>
+              <div class="item-keywords">
+                <span class="keyword-chip">Cerrado</span>
+                <span class="keyword-chip">fenologia</span>
+                <span class="keyword-chip">mudanças climáticas</span>
+                <span class="keyword-chip">espécies endêmicas</span>
+              </div>
+              <div class="item-author">
+                <div class="item-author-avatar"
+                  style="background: linear-gradient(135deg,#7A9E6A,#4A6E3A);border-radius:50%;width:26px;height:26px;flex-shrink:0;">
+                </div>
+                <span class="item-author-name">Dra. Beatriz Alves</span>
+                <span class="item-author-sep">·</span>
+                <span class="item-author-inst">UnB — Ecologia</span>
+              </div>
+            </div>
+            <div class="item-aside">
+              <div class="item-stats">
+                <div class="item-stat">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                  6.930 views
+                </div>
+                <div class="item-stat">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                  </svg>
+                  22 comentários
+                </div>
+              </div>
+              <button class="btn-support" onclick="window.location.href='artigo.html'; event.stopPropagation();">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <line x1="12" y1="1" x2="12" y2="23" />
+                  <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                </svg>
+                Apoiar
+              </button>
+            </div>
+          </article>
+
+          <article class="research-item" onclick="window.location.href='artigo.html'">
+            <div>
+              <div class="item-meta-top">
+                <span class="item-status status-encerrada">Encerrada</span>
+                <span class="item-area">Química</span>
+                <span class="item-date">· 2 abr. 2025</span>
+              </div>
+              <h2 class="item-title">Síntese de nanopartículas de prata com atividade antimicrobiana por rotas de
+                biossíntese verde</h2>
+              <p class="item-abstract">Avaliação de novas rotas de biossíntese utilizando extratos vegetais da flora
+                brasileira como agentes redutores. Caracterização físico-química e testes de atividade antimicrobiana
+                frente a patógenos resistentes.</p>
+              <div class="item-keywords">
+                <span class="keyword-chip">Nanopartículas</span>
+                <span class="keyword-chip">biossíntese verde</span>
+                <span class="keyword-chip">antimicrobiano</span>
+                <span class="keyword-chip">flora brasileira</span>
+              </div>
+              <div class="item-author">
+                <div class="item-author-avatar"
+                  style="background: linear-gradient(135deg,#A08060,#705030);border-radius:50%;width:26px;height:26px;flex-shrink:0;">
+                </div>
+                <span class="item-author-name">Dra. Carla Moreira</span>
+                <span class="item-author-sep">·</span>
+                <span class="item-author-inst">UFMG — Química</span>
+              </div>
+            </div>
+            <div class="item-aside">
+              <div class="item-stats">
+                <div class="item-stat">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                  3.180 views
+                </div>
+                <div class="item-stat">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                  </svg>
+                  11 comentários
+                </div>
+              </div>
+              <button class="btn-support" style="background:var(--cream-dark);color:var(--muted);"
+                onclick="window.location.href='artigo.html'; event.stopPropagation();">Ver artigo</button>
+            </div>
+          </article>
+
+        </div>
+        <div class="pagination">
+          <button class="page-btn arrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+          <button class="page-btn active">1</button>
+          <button class="page-btn">2</button>
+          <button class="page-btn">3</button>
+          <span class="page-ellipsis">…</span>
+          <button class="page-btn">48</button>
+          <button class="page-btn arrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+        </div>
+
+      </main>
+    </div>
+  </div>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/pesquisa.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "lumina-cypress",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "npx cypress run",
+    "teste": "npx cypress run",
+    "cy:open": "npx cypress open",
+    "test:ana": "npx cypress run --spec cypress/e2e/caso64_cadastro_sucesso.cy.js,cypress/e2e/caso65_login_sucesso.cy.js",
+    "test:raissa": "npx cypress run --spec cypress/e2e/caso165_tag_duplicada.cy.js"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "devDependencies": {
+    "cypress": "^16.4.0"
+  },
+  "allowScripts": {
+    "cypress@16.4.0": true
+  }
+}
